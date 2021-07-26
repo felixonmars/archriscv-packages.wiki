@@ -5,7 +5,7 @@ QEMU既可实现全系统硬件虚拟化,也可在User Mode下通过为每个容
 # Tiny Code Generator (微码生成器)
 微码生成器（TCG）的作用就是翻译模拟的处理器指令流(被模拟处理器)，然后通过TCG后端转换为主机指令流（执行QEMU的处理器）。
 
-![翻译机制结构图](https://pic2.zhimg.com/v2-a3ebcfce9a9fc0f57058586b7633fcb9_b.jpg)
+![翻译机制结构图](https://user-images.githubusercontent.com/1154966/127041273-5b87791a-a81f-4f9b-a5ce-1bfc9f70c5d1.jpg)
 
 TCG 定义了一系列IR (Intermediate Representation),将已经翻译的代码块放在转换缓存中,并通过跳转指令将源处理器的指令集和目标处理器的指令集链接在一起。当Hypervisor执行代码时,存放于转换缓存中的链接指令可以跳转到指定的代码块,目标二进制代码可不断调用已翻译代码块来运行,直到需要翻译新块为止。在执行的过程中,如果遇到了需要翻译的代码块,执行会暂停并跳回到Hypervisor,Hypervisor使用和协调TCG对需要进行二进制翻译的源处理器指令集进行转换和翻译并存储到转换缓存中。
 * 如果想移植QEMU到新架构，需要重点关注后端。
