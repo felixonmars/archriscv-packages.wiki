@@ -13,7 +13,7 @@ TCG 定义了一系列IR (Intermediate Representation),将已经翻译的代码�
 源代码树中有许多文档可以帮助你了解这些模块是如何一起工作的
 ## 微码生成器
 tcg/README · master · QEMU / QEMU
-https://gitlab.com/qemu-project/qemu/-/blob/master/tcg/README
+* https://gitlab.com/qemu-project/qemu/-/blob/master/tcg/README
 ## 动态翻译后端
 docs/devel/tcg.rst · master · QEMU / QEMU
 
@@ -24,7 +24,7 @@ docs/devel/tcg.rst · master · QEMU / QEMU
 
 ## StackOverflow 关于TCG 动态翻译的讨论
 StackOverflow answer
-[http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg](http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg)
+* [http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg](http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg)
 
 # binfmt_misc 
 Kernel Support for miscellaneous Binary Formats (binfmt_misc)
@@ -100,5 +100,5 @@ echo ':i486:M::\x7fELF\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x
 `echo ':DOSWin:M::MZ::/usr/local/bin/wine:' > register`
 # java 的支持可以看这里
 Java(tm) Binary Kernel Support for Linux v1.03 Java(tm)
-[https://www.kernel.org/doc/html/latest/admin-guide/java.html](https://www.kernel.org/doc/html/latest/admin-guide/java.html)
+* [https://www.kernel.org/doc/html/latest/admin-guide/java.html](https://www.kernel.org/doc/html/latest/admin-guide/java.html)
 
