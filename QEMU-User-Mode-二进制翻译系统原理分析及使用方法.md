@@ -18,20 +18,18 @@ https://gitlab.com/qemu-project/qemu/-/blob/master/tcg/README
 docs/devel/tcg.rst · master · QEMU / QEMU
 
 ## 解码器 
-docs/devel/decodetree.rst · master · QEMU / QEMU
+[https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst](https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst)
+[https://wiki.qemu.org/Documentation/TCG/backend-ops](https://wiki.qemu.org/Documentation/TCG/backend-ops)
+[https://wiki.qemu.org/Documentation/TCG/frontend-ops](https://wiki.qemu.org/Documentation/TCG/frontend-ops)
 
-Documentation/TCG/backend-ops - QEMU
-
-Documentation/TCG/frontend-ops - QEMU
-https://wiki.qemu.org/Documentation/TCG/frontend-ops
 ## StackOverflow 关于TCG 动态翻译的讨论
 StackOverflow answer
-http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg
+[http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg](http://stackoverflow.com/questions/20675226/qemu-code-flow-instruction-cache-and-tcg)
 
 # binfmt_misc 
 Kernel Support for miscellaneous Binary Formats (binfmt_misc)
-binfmt_misc是Linux内核的一种功能，它允许识别任意可执行文件格式，并将其传递给特定的用户空间应用程序，如模拟器和虚拟机。QEMU将注册的异构二进制程序拦截、转换成本地指令架构代码,同时按需从目标架构系统调用转换成宿主机架构系统调用,并将其转发至宿主机内核。通过 binfmt_misc 识别可执行文件格式并传递至 QEMU。这个内核特性允许你在 shell 中输入程序名称来执行几乎任何架构的程序(有些限制,后面会讲)。这包括例如编译的Java(TM)、Python或Emacs程序。要实现这一点，你需要告诉binfmt_misc 用哪个二进制文件调用哪个解释器。Binfmt_misc通过将文件开头的一些字节与您提供的神奇字节序列(屏蔽指定的位)匹配来识别二进制类型。Binfmt_misc还可以识别文件名扩展名，比如 .com 或者 exe 。
-如果要使用这个功能的话，首先要绑定binfmt_misc，可以通过以下命令来绑定：
+`binfmt_misc`是`Linux`内核的一种功能，它允许识别任意可执行文件格式，并将其传递给特定的用户空间应用程序，如模拟器和虚拟机。QEMU将注册的异构二进制程序拦截、转换成本地指令架构代码,同时按需从目标架构系统调用转换成宿主机架构系统调用,并将其转发至宿主机内核。通过 `binfmt_misc `识别可执行文件格式并传递至 QEMU。这个内核特性允许你在 shell 中输入程序名称来执行几乎任何架构的程序(有些限制,后面会讲)。这包括例如编译的`Java(TM)、Python`或`Emacs`程序。要实现这一点，你需要告诉`binfmt_misc `用哪个二进制文件调用哪个解释器。`binfmt_misc`通过将文件开头的一些字节与您提供的神奇字节序列(屏蔽指定的位)匹配来识别二进制类型。`binfmt_misc`还可以识别文件名扩展名，比如 .com 或者 exe 。
+如果要使用这个功能的话，首先要绑定`binfmt_misc`，可以通过以下命令来绑定：
 `mount binfmt_misc -t binfmt_misc /proc/sys/fs/binfmt_misc`
 这样绑定的话，系统重新启动之后就失效了。如果想让系统每次启动的时候都自动绑定的话，可以往 /etc/fstab 文件中加入下面这行：
 `none  /proc/sys/fs/binfmt_misc binfmt_misc defaults 0 0`
@@ -61,20 +59,20 @@ interpreter
 `["/bin/foo", "/usr/local/bin/blah", "blah"]`
 
 ### O- open-binary
-      将二进制文件的完整路径传递给解释器作为参数。 当包含此标志时，`binfmt_misc`将打开文件以进行读取并将其描述符作为参数，而不是完整路径，从而允许解释器执行不可读取的二进制文件。 应小心使用此功能 - 不可信的解释器不会发出不可读取的二进制文件的内容。
+将二进制文件的完整路径传递给解释器作为参数。 当包含此标志时，`binfmt_misc`将打开文件以进行读取并将其描述符作为参数，而不是完整路径，从而允许解释器执行不可读取的二进制文件。 应小心使用此功能 - 不可信的解释器不会发出不可读取的二进制文件的内容。
 ### C- credentials
-      Currently, the behavior of binfmt_misc is to calculate the credentials and security token of the new process according to the interpreter. When this flag is included, these attributes are calculated according to the binary. It also implies theOflag. 
+Currently, the behavior of binfmt_misc is to calculate the credentials and security token of the new process according to the interpreter. When this flag is included, these attributes are calculated according to the binary. It also implies theOflag. 
 应该小心使用该特性，因为当使用`binfmt_misc`运行由root拥有的`setuid`二进制文件时，解释器将以root权限运行。
 ### F- fix binary
-      当一个`misc`格式的文件启动时，`binfmt_misc` 默认以被动的形式来执行二进制文件。但是在使用 `namespace `和 `changeroots `时并不好用，所以，F模式可以在安装模拟器之后以最快的方式启动并且使用已经在运行的镜像，也就是说，只要你安装了，就一直可用，不管你的环境如何变化。
+当一个`misc`格式的文件启动时，`binfmt_misc` 默认以被动的形式来执行二进制文件。但是在使用 `namespace `和 `changeroots `时并不好用，所以，F模式可以在安装模拟器之后以最快的方式启动并且使用已经在运行的镜像，也就是说，只要你安装了，就一直可用，不管你的环境如何变化。
 # 限制：
 * 整个寄存器字符串不能超过1920个字符
 * 魔数(一般文件头特征) 必须驻留在文件的前128字节，即offset+size(magic)必须小于128
 * 解释器字符串不能超过127个字符
 
-      每次成功写入一行规则，都会在`/proc/sys/fs/binfmt_misc/`目录下，创建一个名字为输入的匹配规则字符串中`name`字段的文件。通过读取这个文件的内容，可以知道这条匹配规则当前的状态：
+每次成功写入一行规则，都会在`/proc/sys/fs/binfmt_misc/`目录下，创建一个名字为输入的匹配规则字符串中`name`字段的文件。通过读取这个文件的内容，可以知道这条匹配规则当前的状态：
 `cat /proc/sys/fs/binfmt_misc/<name>`
-      而通过向这个文件中写入0或1，可以关闭或打开这条匹配规则，而写入-1表示彻底删除这条规则：
+而通过向这个文件中写入0或1，可以关闭或打开这条匹配规则，而写入-1表示彻底删除这条规则：
 ```
 echo 0 > /proc/sys/fs/binfmt_misc/<name>    # Disable the match
 echo 1 > /proc/sys/fs/binfmt_misc/<name>    # Enable the match
@@ -100,6 +98,7 @@ echo ':i486:M::\x7fELF\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x
 `echo ':DEXE:M::\x0eDEX::/usr/bin/dosexec:' > register`
 启用 wine执行  Windows exe 应用:
 `echo ':DOSWin:M::MZ::/usr/local/bin/wine:' > register`
- java 的支持可以看这里
-Java(tm) Binary Kernel Support for Linux v1.03 Java(tm) Binary Kernel Support for Linux v1.03
+# java 的支持可以看这里
+Java(tm) Binary Kernel Support for Linux v1.03 Java(tm)
+[https://www.kernel.org/doc/html/latest/admin-guide/java.html](https://www.kernel.org/doc/html/latest/admin-guide/java.html)
 
