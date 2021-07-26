@@ -16,6 +16,7 @@ tcg/README · master · QEMU / QEMU
 * https://gitlab.com/qemu-project/qemu/-/blob/master/tcg/README
 ## 动态翻译后端
 docs/devel/tcg.rst · master · QEMU / QEMU
+* [https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/tcg.rst](https://gitlab.com/qemu-project/qemu/-/blob/master/docs/devel/tcg.rst)
 
 ## 解码器 
 * [https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst](https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst)
