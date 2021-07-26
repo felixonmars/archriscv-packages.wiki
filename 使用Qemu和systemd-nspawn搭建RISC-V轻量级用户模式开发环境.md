@@ -47,6 +47,7 @@ apt-get 命令会自动帮你将依赖的软件包装好
 
         `return 0;`
 `}`
+
 编译
 
 `gcc hello.c -o hello`
@@ -57,7 +58,6 @@ apt-get 命令会自动帮你将依赖的软件包装好
 
 
 看到是RISC-V的elf文件就说明gcc正常
-
 运行hello
 
 `[tsuibin@archriscv ~]$ ./hello`
