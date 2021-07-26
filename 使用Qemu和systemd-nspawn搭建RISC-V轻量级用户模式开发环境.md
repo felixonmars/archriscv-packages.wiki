@@ -11,55 +11,73 @@ systemd-nspawn 可用于在一个轻量命名空间容器中运行命令或操�
 # 二、需要安装的软件
 我们这里以Debian系统为例，安装Qemu
 
-`sudo apt-get install qemu-user-binfmt qemu-user-static systemd-container`
+```
+sudo apt-get install qemu-user-binfmt qemu-user-static systemd-container
+```
+
 apt-get 命令会自动帮你将依赖的软件包装好
 
 # 三、配置你的RISC-V环境
 下载安装arch risc-v根文件系统
 
-`wget -c http://mirrors.wsyu.edu.cn/archriscv/images/archriscv-20210601.tar.zst`
+```
+wget -c http://mirrors.wsyu.edu.cn/archriscv/images/archriscv-20210601.tar.zst
+```
 将下载的根文件系统解压缩
 
-`mkdir archriscv`
-`sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv`
+```
+mkdir archriscv
+sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
+```
+
 如果没有zstd，则需要安装，安装命令如下
 
 `sudo apt-get install zstd`
+
 # 四、启动虚拟机
+
 `sudo systemd-nspawn -D /home/tsuibin/archriscv/ --machine archriscv`
 
 
 # 五、检查环境及编译一个RISC-V程序
-`[tsuibin@archriscv ~]$ uname -m`
-`riscv64`
+```
+[tsuibin@archriscv ~]$ uname -m
+riscv64
+```
 检查是否运行运行在riscv64模式
 
 使用vim编写一个简单的c程序
-
 `vim hello.c`
 输入
 
-`#include <stdio.h>`
+```
+#include <stdio.h>
 
-`int main(int argc, char *argv[])`
-`{`
-        `printf("Hello RISC-V! \n");`
+int main(int argc, char *argv[])
+{
+        printf("Hello RISC-V! \n");
 
-        `return 0;`
-`}`
+        return 0;
+}
+```
 
 编译
 
-`gcc hello.c -o hello`
+```
+gcc hello.c -o hello
+```
 检查编译后的文件格式
 
-`[tsuibin@archriscv ~]$ file hello`
-`hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped`
+```
+[tsuibin@archriscv ~]$ file hello
+hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
+```
 
 
 看到是RISC-V的elf文件就说明gcc正常
 运行hello
-
-`[tsuibin@archriscv ~]$ ./hello`
-`Hello RISC-V!`
+```
+[tsuibin@archriscv ~]$ ./hello
+Hello RISC-V!
+```
 到此，轻量级的RISC-V开发环境就搭建好了
