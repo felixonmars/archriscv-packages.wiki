@@ -95,10 +95,14 @@ echo ':i386:M::\x7fELF\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x
 echo ':i486:M::\x7fELF\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x06:\xff\xff\xff\xff\xff\xfe\xfe\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfb\xff\xff:/bin/em86:' > register
 ```
 启用 DOS 应用 支持 (pre-configured dosemu hdimages):
-`echo ':DEXE:M::\x0eDEX::/usr/bin/dosexec:' > register`
+```
+echo ':DEXE:M::\x0eDEX::/usr/bin/dosexec:' > register
+```
 
 启用 wine执行  Windows exe 应用:
-`echo ':DOSWin:M::MZ::/usr/local/bin/wine:' > register`
+```
+echo ':DOSWin:M::MZ::/usr/local/bin/wine:' > register
+```
 
 # java 的支持可以看这里
 Java(tm) Binary Kernel Support for Linux v1.03 Java(tm)
