@@ -18,9 +18,9 @@ https://gitlab.com/qemu-project/qemu/-/blob/master/tcg/README
 docs/devel/tcg.rst · master · QEMU / QEMU
 
 ## 解码器 
-[https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst](https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst)
-[https://wiki.qemu.org/Documentation/TCG/backend-ops](https://wiki.qemu.org/Documentation/TCG/backend-ops)
-[https://wiki.qemu.org/Documentation/TCG/frontend-ops](https://wiki.qemu.org/Documentation/TCG/frontend-ops)
+* [https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst](https://github.com/qemu/qemu/blob/master/docs/devel/decodetree.rst)
+* [https://wiki.qemu.org/Documentation/TCG/backend-ops](https://wiki.qemu.org/Documentation/TCG/backend-ops)
+* [https://wiki.qemu.org/Documentation/TCG/frontend-ops](https://wiki.qemu.org/Documentation/TCG/frontend-ops)
 
 ## StackOverflow 关于TCG 动态翻译的讨论
 StackOverflow answer
