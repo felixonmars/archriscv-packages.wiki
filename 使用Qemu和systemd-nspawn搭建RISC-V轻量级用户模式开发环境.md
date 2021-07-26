@@ -79,14 +79,20 @@ $ sudo systemd-nspawn -D /home/tsuibin/archriscv/ --machine archriscv
 检查是否运行运行在 riscv64 模式
 
 ```
-$ uname -m
+# uname -m
 riscv64
+```
+
+安装 vim
+
+```
+# sudo pacman -S vim
 ```
 
 使用 vim 编写一个简单的 c 程序
 
 ```
-$ vim hello.c
+# vim hello.c
 ```
 
 输入
@@ -104,13 +110,13 @@ int main(int argc, char *argv[])
 编译
 
 ```
-$ gcc hello.c -o hello
+# gcc hello.c -o hello
 ```
 
 检查编译后的文件格式
 
 ```
-$ file hello
+# file hello
 hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
 ```
 
@@ -118,7 +124,7 @@ hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically 
 运行 hello
 
 ```
-$ ./hello
+# ./hello
 Hello RISC-V!
 ```
 
