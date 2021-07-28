@@ -1,0 +1,9 @@
+- [ ] archbuild 的基本用法、原理、大致流程
+- [ ] arch-nspawn 的基本用法、原理、大致流程
+- [ ] makechrootpkg 的基本用法、原理、大致流程
+- [ ] archbuild 的 profile/alias 介绍
+- [ ] archco/communityco 基本用法/例子
+- [ ] 整理用 archbuild 编译 riscv64 架构的 profile 配置、必要的代码修改
+- [ ] 将上述修改尽量 upstream，剩余部分整理成有文档的 workaround
+
+上述几个命令补充的文档中，合适的部分请 upstream 到 https://github.com/archlinux/devtools/tree/master/doc 形成 man 手册。
