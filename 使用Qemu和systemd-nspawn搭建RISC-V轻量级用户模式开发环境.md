@@ -1,27 +1,27 @@
-# **使用 Qemu 和 systemd nspawn 搭建 RISC V 轻量级用户模式开发环境**
+# **使用 QEMU 和 systemd nspawn 搭建 RISC-V 轻量级用户模式开发环境**
 
 ---
 
-# Qemu 是什么
+## QEMU 是什么
 
 QEMU 是一套由法布里斯·贝拉(Fabrice Bellard)所编写的以 GPL 许可证分发源码的模拟处理器，在 GNU/Linux 平台上使用广泛。Bochs，PearPC 等与其类似，但不具备其许多特性，比如高速度及跨平台的特性，通过 KQEMU 这个闭源的加速器，QEMU 能模拟至接近真实电脑的速度。
 
-# systemd-nspawn 是什么
+## systemd-nspawn 是什么
 
-`systemd-nspawn` 就像是 chroot 命令, 但是是 吃了类固醇的 chroot (chroot on steroids) .
+`systemd-nspawn` 就像是 chroot 命令,是吃了类固醇的 chroot (chroot on steroids) .
 `systemd-nspawn` 可用于在一个轻量命名空间容器中运行命令或操作系统。它比 `chroot` 更强大在于它完全虚拟化了文件系统层次结构、进程树、各种 IPC 子系统以及主机和域名。
 
-# 环境搭建
+## 环境搭建
 
-## 一、准备工作
+### 一、准备工作
 
 需要准备一台安装有 Linux 操作系统的电脑，这里推荐 Debian、Arch Linux
 
-## 二、需要安装的软件
+### 二、需要安装的软件
 
-安装 Qemu
+安装 QEMU
 
-### Deban
+#### Deban
 
 安装`qemu-user-binfmt`,`qemu-user-static`,`systemd-container`
 
@@ -31,7 +31,7 @@ $ sudo apt-get install qemu-user-binfmt qemu-user-static systemd-container
 
 apt-get 命令会自动帮你将依赖的软件包装好
 
-### Archlinux
+#### Arch Linux
 
 安装`binfmt-qemu-static`,`qemu-user-static`
 
@@ -39,9 +39,9 @@ apt-get 命令会自动帮你将依赖的软件包装好
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
 ```
 
-archliux 用户不用安装`systemd-container`
+Arch Linux 用户不用安装`systemd-container`
 
-## 三、配置你的 RISC-V 环境
+### 三、配置你的 RISC-V 环境
 
 下载安装 arch risc-v 根文件系统
 
@@ -51,14 +51,14 @@ $ wget -c http://mirrors.wsyu.edu.cn/archriscv/images/archriscv-20210601.tar.zst
 
 将下载的根文件系统解压缩
 
-- archlinux 用户
+- arch linux 用户
 
   ```
   $ mkdir archriscv
   $ sudo bsdtar -xvf archriscv-20210601.tar.zst -C archriscv
   ```
 
-- 非 archlinux 用户
+- 非 arch linux 用户
   ```
   $ mkdir archriscv
   $ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
@@ -68,13 +68,13 @@ $ wget -c http://mirrors.wsyu.edu.cn/archriscv/images/archriscv-20210601.tar.zst
   $ sudo apt-get install zstd
   ```
 
-## 四、启动虚拟机
+### 四、启动虚拟机
 
 ```
 $ sudo systemd-nspawn -D /home/tsuibin/archriscv/ --machine archriscv
 ```
 
-## 五、检查环境及编译一个 RISC-V 程序
+### 五、检查环境及编译一个 RISC-V 程序
 
 检查是否运行运行在 riscv64 模式
 
