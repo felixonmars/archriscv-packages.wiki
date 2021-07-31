@@ -14,10 +14,14 @@ A wrapper around systemd-nspawn. Provides support for pacman.
 ```
 
 其中
--C 参数可以指定pacman的配置文件，
+
+-C 参数可以指定pacman的配置文件
+
 -M 参数指定makepkg的配置文件
+
 这两个对于要在x86_64上执行其他架构的rootfs是非常有帮助的
 
 -c <dir>      设置下载的软件包的缓存目录
+
 -f <file>    从本地主机拷贝到chroot
 
