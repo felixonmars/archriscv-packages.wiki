@@ -58,9 +58,30 @@
      ==> No soname differences for ruby-bundler.
      ```
 
-     说明该软件包打包完成
+     说明该软件包打包完成。
+
+
+比如我们目前正在做的riscv64移植工作，需要在x86_64环境下编译riscv64的程序，我们可以这样做：
+
+首先创建软连接文件 extra-riscv64-build 链接到 archbuild (/usr/bin/extra-riscv64-build -> archbuild )
+
+
+```
+cd /usr/bin/
+sudo ln -s archbuild extra-riscv64-build
+```
+
+然后进入到你要打包的软件目录,目录下需要由PKGBUILD文件，执行如下命令
+
+```
+extra-riscv64-build -- -d "/tmp/cache:/var/cache/pacman/pkg"
+```
+参数说明：
+-- 将参数传递到extra-riscv64-build程序的下一层（实际上是给了makechrootpkg这个程序）
+-d 以读写的方式绑定目录到打包build chroot (将/tmp/cache 用来保存下载的软件包，使用前需要先创建这个目录，不然会报错)
 
 ---
+
 
 ### 待补充
 
