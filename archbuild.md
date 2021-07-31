@@ -34,6 +34,11 @@ gpg:               imported: 1
 ```
 完成后，再来重新运行 extra-x86_64-build
 
+当出现 （我们这里以devtools举例）
+```
+==> ERROR: The built package (devtools) is the one in the repo right now!
+```
+的时候，就说明该软件包已经打包完成，只不过，软件包于仓库中的版本一样
 
 arch-nspawn 
 coming soon...
