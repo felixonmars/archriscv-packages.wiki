@@ -1,4 +1,4 @@
-- [ ] archbuild 的基本用法、原理、大致流程
+- [ ] [https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83](archbuild )的基本用法、原理、大致流程
 - [ ] makechrootpkg 的基本用法、原理、大致流程
 - [ ] arch-nspawn 的基本用法、原理、大致流程
 - [ ] archbuild 的 profile/alias 介绍
