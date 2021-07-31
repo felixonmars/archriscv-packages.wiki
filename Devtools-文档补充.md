@@ -1,6 +1,6 @@
 - [ ] archbuild 的基本用法、原理、大致流程
-- [ ] arch-nspawn 的基本用法、原理、大致流程
 - [ ] makechrootpkg 的基本用法、原理、大致流程
+- [ ] arch-nspawn 的基本用法、原理、大致流程
 - [ ] archbuild 的 profile/alias 介绍
 - [ ] archco/communityco 基本用法/例子
 - [ ] 整理用 archbuild 编译 riscv64 架构的 profile 配置、必要的代码修改
