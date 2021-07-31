@@ -25,13 +25,13 @@ sudo pacman -S base-devel
 devtools-20210202.tar.gz ... FAILED (unknown public key FC1B547C8D8172C8)
 ```
 这个时候需要导入
-···
+```
 $ gpg --recv-keys FC1B547C8D8172C8
 gpg: /home/tsuibin/.gnupg/trustdb.gpg: trustdb created
 gpg: key FC1B547C8D8172C8: public key "Levente Polyak (anthraxx) <levente@leventepolyak.net>" imported
 gpg: Total number processed: 1
 gpg:               imported: 1
-···
+```
 完成后，再来重新运行 extra-x86_64-build
 
 
