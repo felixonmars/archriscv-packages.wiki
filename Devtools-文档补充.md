@@ -1,8 +1,8 @@
+- [ ] [asp](https://github.com/felixonmars/archriscv-packages/wiki/asp-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83) 基本用法/例子
 - [ ] [archbuild](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83) 的基本用法、原理、大致流程
 - [ ] [makechrootpkg](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83) 的基本用法、原理、大致流程
 - [ ] [arch-nspawn](https://github.com/felixonmars/archriscv-packages/wiki/arch-nspawn-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83) 的基本用法、原理、大致流程
 - [ ] archbuild 的 profile/alias 介绍
-- [ ] asp 基本用法/例子
 - [ ] 整理用 archbuild 编译 riscv64 架构的 profile 配置、必要的代码修改
 - [ ] 将上述修改尽量 upstream，剩余部分整理成有文档的 workaround
 
