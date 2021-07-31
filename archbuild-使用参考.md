@@ -10,10 +10,10 @@ lrwxrwxrwx 1 root root 9 Jul 14 12:27 /usr/bin/testing-x86_64-build -> archbuild
 ```
 
 2 默认大家都安装了默认开发工具集 base-devel 的软件包，如果开发者未安装该工具集，则会在运行上一节中的 *-*-build相关命令时报错，报错信息如下：
-···
+```
 ==> ERROR: Cannot find the strip binary required for object file stripping.
 ==> ERROR: Could not download sources.
-···
+```
 这时，需要安装 base-devel 工具集，命令如下：
 
 ```
