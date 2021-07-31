@@ -29,7 +29,7 @@ StackOverflow answer
 
 # binfmt_misc 
 Kernel Support for miscellaneous Binary Formats (binfmt_misc)
-`binfmt_misc`是`Linux`内核的一种功能，它允许识别任意可执行文件格式，并将其传递给特定的用户空间应用程序，如模拟器和虚拟机。QEMU将注册的异构二进制程序拦截、转换成本地指令架构代码,同时按需从目标架构系统调用转换成宿主机架构系统调用,并将其转发至宿主机内核。通过 `binfmt_misc `识别可执行文件格式并传递至 QEMU。这个内核特性允许你在 shell 中输入程序名称来执行几乎任何架构的程序(有些限制,后面会讲)。这包括例如编译的`Java(TM)、Python`或`Emacs`程序。要实现这一点，你需要告诉`binfmt_misc `用哪个二进制文件调用哪个解释器。`binfmt_misc`通过将文件开头的一些字节与您提供的神奇字节序列(屏蔽指定的位)匹配来识别二进制类型。`binfmt_misc`还可以识别文件名扩展名，比如 .com 或者 exe 。
+`binfmt_misc`是`Linux`内核的一种功能，它允许识别任意可执行文件格式，并将其传递给特定的用户空间应用程序，如模拟器和虚拟机。QEMU将注册的异构二进制程序拦截、转换成本地指令架构代码,同时按需从目标架构系统调用转换成宿主机架构系统调用,并将其转发至宿主机内核。通过 `binfmt_misc `识别可执行文件格式并传递至 QEMU。这个内核特性允许你在 shell 中输入程序名称来执行几乎任何架构的程序(有些限制,后面会讲)。这包括例如编译的`Java(TM)、Python`或`Emacs`程序。要实现这一点，你需要告诉`binfmt_misc `用哪个二进制文件调用哪个解释器。`binfmt_misc`通过将文件开头的一些字节与您提供的 Magic byte (屏蔽指定的位)匹配来识别二进制类型。`binfmt_misc`还可以识别文件名扩展名，比如 .com 或者 exe 。
 如果要使用这个功能的话，首先要绑定`binfmt_misc`，可以通过以下命令来绑定：
 ```
 mount binfmt_misc -t binfmt_misc /proc/sys/fs/binfmt_misc
