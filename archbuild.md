@@ -40,5 +40,3 @@ gpg:               imported: 1
 ```
 的时候，就说明该软件包已经打包完成，只不过，软件包于仓库中的版本一样
 
-arch-nspawn 
-coming soon...
