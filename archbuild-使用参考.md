@@ -1,5 +1,7 @@
 # archbuild 使用参考
 
+## 使用流程
+
 1. archbuild 的使用大多是由软链接链接过来执行的，比如
 
    ```bash
@@ -55,33 +57,53 @@
    - 降级后的 ruby-bundler
 
      ```
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/templ | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/templ
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/templ | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/templ
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/ui.rb | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/ui.rb
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/ui/   | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/ui/
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/ui/rg | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/ui/rg
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/ui/sh | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/ui/sh
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/ui/si | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/ui/si
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/uri_c | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/uri_c
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/vendo | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/vendo
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/vendo | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/vendo
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/vendo | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/vendo
+     ...
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/vlad. | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/vlad.
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/worke | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/worke
+     usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.24/lib/bundler/yaml_ | usr/lib/ruby/gems/3.0.0/gems/bundler-2.2.20/lib/bundler/yaml_
+     usr/lib/ruby/gems/3.0.0/specifications/bundler-2.2.24.gemspec | usr/lib/ruby/gems/3.0.0/specifications/bundler-2.2.20.gemspec
      ==> No soname differences for ruby-bundler.
      ```
 
      说明该软件包打包完成。
 
+## 跨平台打包
 
-比如我们目前正在做的riscv64移植工作，需要在x86_64环境下编译riscv64的程序，我们可以这样做：
+比如我们目前正在做的 riscv64 移植工作，需要在 x86_64 环境下编译 riscv64 的程序，我们可以这样做：
 
-首先创建软连接文件 extra-riscv64-build 链接到 archbuild (/usr/bin/extra-riscv64-build -> archbuild )
+1. 首先创建软连接将文件 extra-riscv64-build 链接到 archbuild (/usr/bin/extra-riscv64-build -> archbuild )
 
+   ```
+   $ cd /usr/bin/
+   ```
 
-```
-cd /usr/bin/
-sudo ln -s archbuild extra-riscv64-build
-```
+   ```
+   $ sudo ln -s archbuild extra-riscv64-build
+   ```
 
-然后进入到你要打包的软件目录,目录下需要由PKGBUILD文件，执行如下命令
+2. 进入到你要打包的软件目录,目录下需要由 PKGBUILD 文件，执行如下命令
 
-```
-extra-riscv64-build -- -d "/tmp/cache:/var/cache/pacman/pkg"
-```
-参数说明：
--- 将参数传递到extra-riscv64-build程序的下一层（实际上是给了makechrootpkg这个程序）
--d 以读写的方式绑定目录到打包build chroot (将/tmp/cache 用来保存下载的软件包，使用前需要先创建这个目录，不然会报错)
+   ```
+   # extra-riscv64-build -- -d "/tmp/cache:/var/cache/pacman/pkg"
+   ```
+
+   参数说明:
+
+   - `--` 将参数传递到 `extra-riscv64-build` 程序的下一层（实际上是给了 `makechrootpkg` 这个程序）
+   - `-d` 以读写的方式绑定目录到打包 `build chroot` (将/tmp/cache 用来保存下载的软件包，使用前需要先创建这个目录，不然会报错)
 
 ---
-
 
 ### 待补充
 
