@@ -41,6 +41,3 @@ sudo makechrootpkg -n -C -r /var/lib/archbuild/extra-x86_64 -I /var/cache/pacman
 -l 当你需要在一台机器上同时打包多个软件的时候,指定-l参数可以从root目录克隆出一个新的副本，默认目录名称是你的用户名，你也可以指定目录名
 ```
 
-
-
-coming soon...
