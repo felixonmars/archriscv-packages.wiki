@@ -55,7 +55,7 @@ __riscv_fdiv: defined when targeting the 'F' or 'D' ISA extensions and -mno-fdiv
 __riscv_fsqrt: defined when targeting the 'F' or 'D' ISA extensions and -mno-fdiv has not been used.
 __riscv_compressed: defined when targeting the 'C' ISA extension.
 ```
-所以给util-linux/sys-utils/setarch 提交pr的计划暂且搁置，等一切清晰明了之后再回头来做。当前通过另外一个方案来解决setarch不识别架构的问题，如下：
+而且目前x86的机器上也并不会编译这个部分，只是在模拟器和原生环境中构建时会用到，所以给util-linux/sys-utils/setarch 提交pr的计划暂且搁置，等一切清晰明了之后再回头来做。当前通过另外一个方案来解决setarch不识别架构的问题，如下：
 
 ```
 [tsuibin@archlinux devtools]$ cat /usr/share/devtools/setarch-aliases.d/riscv64
@@ -71,7 +71,7 @@ else
 fi
 ```
 
-这里会设置set_arch的值 , set_arch 是 setarch的重要参数之一 ，目前也在准备向 karelzak/util-linux 提交setarch的riscv64支持pr。
+这里会设置set_arch的值 , set_arch 是 setarch的重要参数之一 。
 
 ```
 	setarch "${set_arch}" mkarchroot \
