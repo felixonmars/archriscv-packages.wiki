@@ -1,5 +1,62 @@
 用户在使用archbuild时，archbuild会检查是从哪个链接文件调用的，然后读取相应的配置文件，以riscv64为例，这里我们看到setarch会读取 "@pkgdatadir@/setarch-aliases.d/${arch}" 下的 $arch 文件，对应的是 `/usr/share/devtools/setarch-aliases.d/` 目录
-那么我们可以通过在该目录下创建riscv64文件来改变set_arch的值，至于为什么要这么做，是因为到目前位置setarch 还没 riscv64 的支持，我们的临时方案如下：
+那么我们可以通过在该目录下创建riscv64文件来改变set_arch的值，至于为什么要这么做，是因为到目前位置setarch 还没 riscv64 的支持，
+[setarch.c](https://github.com/tsuibin/util-linux/blob/master/sys-utils/setarch.c)
+起初是想直接添加riscv64的架构支持，比如这样
+```
+#if defined(__riscv64__) || defined(__riscv__)
+                {PER_LINUX,	"riscv",	"riscv"},
+                {PER_LINUX,	"riscv32",	"riscv32"},
+		{PER_LINUX,	"riscv64",	"riscv64"},
+#endif
+```
+但是测试了gcc 对riscv64宏定义的支持情况后，发现并没不像猜测的那样, 测试代码如下:
+```
+#include <stdio.h>
+
+int main(void)
+{
+#if defined(__riscv64__)
+        printf("__riscv64__: ok \n");
+#endif
+
+#if defined(__riscv__)
+        printf("__riscv__: ok \n");
+#endif
+
+#if defined(__riscv)
+        printf("__riscv: ok \n");
+#endif
+
+#if defined(__riscv32__)
+        printf("__riscv32__: ok \n");
+#endif
+
+        return 0;
+}
+```
+输出：
+```
+[root@riscv64linux ~]# ./a.out
+__riscv: ok
+
+```
+通过查阅 `C/C++ preprocessor definitions` ，发现riscv64目前支持的宏定义如下
+```
+__riscv: defined for any RISC-V target. Older versions of the GCC toolchain defined __riscv__.
+__riscv_xlen: 32 for RV32 and 64 for RV64.
+__riscv_float_abi_soft, __riscv_float_abi_single, __riscv_float_abi_double: one of these three will be defined, depending on target ABI.
+__riscv_cmodel_medlow, __riscv_cmodel_medany: one of these two will be defined, depending on the target code model.
+__riscv_mul: defined when targeting the 'M' ISA extension.
+__riscv_muldiv: defined when targeting the 'M' ISA extension and -mno-div has not been used.
+__riscv_div: defined when targeting the 'M' ISA extension and -mno-div has not been used.
+__riscv_atomic: defined when targeting the 'A' ISA extension.
+__riscv_flen: 32 when targeting the 'F' ISA extension (but not 'D') and 64 when targeting 'FD'.
+__riscv_fdiv: defined when targeting the 'F' or 'D' ISA extensions and -mno-fdiv has not been used.
+__riscv_fsqrt: defined when targeting the 'F' or 'D' ISA extensions and -mno-fdiv has not been used.
+__riscv_compressed: defined when targeting the 'C' ISA extension.
+```
+所以给util-linux/sys-utils/setarch 提交pr的计划暂且搁置，等一切清晰明了之后再回头来做。当前通过另外一个方案来解决setarch不识别架构的问题，如下：
+
 ```
 [tsuibin@archlinux devtools]$ cat /usr/share/devtools/setarch-aliases.d/riscv64
 x86_64
