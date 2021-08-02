@@ -1,4 +1,4 @@
-# makerepropkg 在 host 跑 QEMU 中的 risc-v 包测试
+# 如何在 Arch Linux x86_64 的环境下使用 makerepropkg 验证 RISC-V 架构的包
 
 ---
 
@@ -44,7 +44,7 @@ $ makepkg
 
 ### 写在前面
 
-使用 makerepropkg 的时候，risc-v 的环境建议只下载官方仓库的包，不要自己通过其他途径进行包的安装，不然可能会报`failed to retrive xxx`。产生这个问题的原因是 makerepropkg 没办法下载到你当前环境中安装的软件包的文件。同时因为你的包不在官方仓库，也没办法使用`pacman -Sw xxx`进行软件包的下载。
+使用 makerepropkg 的时候，RISC-V 的环境建议只下载官方仓库的包，不要自己通过其他途径进行包的安装，不然可能会报`failed to retrive xxx`。产生这个问题的原因是 makerepropkg 没办法下载到你当前环境中安装的软件包的文件。同时因为你的包不在官方仓库，也没办法使用`pacman -Sw xxx`进行软件包的下载。
 
 如果要使用自动下载可以对 makerepropkg 进行如下魔改:
 
@@ -118,7 +118,7 @@ drwxr-xr-x 2 east east    4096 Aug  1 17:41 src
 修改完成后再次运行
 
 ```sh
-# makerepropkg  -c ~/archriscv/var/cache/pacman/pkg/  iana-etc-20210624-1-any.pkg.tar.zst
+# makerepropkg  -c /home/dongdong/archriscv/var/cache/pacman/pkg/  iana-etc-20210624-1-any.pkg.tar.zst
 ```
 
 包`iana-etc-20210624-1-any.pkg.tar.zst`验证是 reproduced

@@ -1,4 +1,4 @@
-# 修改 PKGBUILD 中的 pkgver 来修改包的版本
+# 如何在arch-linux中更新一个软件包
 
 ---
 
