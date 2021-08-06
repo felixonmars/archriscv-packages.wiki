@@ -22,7 +22,7 @@
    $ vim PKGBUILD
    ```
 
-   ```
+   ```diff
    - pkgver=2.2.24
    + pkgver=2.2.25
    ```
