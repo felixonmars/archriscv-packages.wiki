@@ -112,7 +112,7 @@ drwxr-xr-x 2 east east    4096 Aug  1 17:41 src
 ```diff
 # 注意 此处的路径要写绝对路径，否则会报错找不到文件
 - printf '%s\n' "${allpkgfiles[@]}" | mkarchroot -M /usr/share/devtools/makepkg-riscv64.conf -U "${archroot_args[@]}" "${buildroot}"/root - || exit 1
-+ printf '%s\n' "${allpkgfiles[@]}" | mkarchroot -C /home/dongdong/archriscv/etc/pacman.conf -M /usr/share/devtools/makepkg-riscv64.conf -U "${archroot_args[@]}" "${buildroot}"/root - || exit 1
++ printf '%s\n' "${allpkgfiles[@]}" | mkarchroot -C /usr/share/devtools/pacman-extra-riscv64.conf -M /usr/share/devtools/makepkg-riscv64.conf -U "${archroot_args[@]}" "${buildroot}"/root - || exit 1
 ```
 
 修改完成后再次运行
