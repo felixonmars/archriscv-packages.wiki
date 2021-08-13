@@ -20,7 +20,7 @@
 |          `libb2-0.98.1`          |                `reproduced`                 |   `reproduced`   |                 |               |
 |         `libdrm-2.4.107`         |                `reproduced`                 |   `reproduced`   |                 |               |
 |      `libimagequant-2.15.1`      |                `reproduced`                 |   `reproduced`   |                 |               |
-|           `libseccomp`           |                                             |                  |                 |  build error  |
+|           `libseccomp`           |                                             |                  |                 |  Missing dependencies: `gperf` `cython` `python-setuptools`|
 |        `libunwind-1.5.0`         |                `reproduced`                 |   `reproduced`   |                 |               |
 |    `linux-firmware-20210716`     |                `reproduced`                 |   `reproduced`   |                 |               |
 |             `linux`              |                                             |                  |                 |  build error  |
@@ -94,14 +94,77 @@
 |`gnupg-2.2.29-1`|`reproduced`|`reproduced`|||
 |`gnutls-3.7.2-2`|`failed to build`|`reproduced`|||
 |`gpm1.20.7.r38.ge82d1a6-3`|`reproducible`|`reproduced`|||
-|`grep`|||||build error|
+|`grep`||||build error|
 |`groff-1.22.4-6`||`reproduced`|||
 |`gssproxy-0.8.4-1`||`reproduced`|||
 |`gzip-1.10-3`||`reproduced`|||
 |`hdparm-9.62-1`||`reproduced`|||
-|`hwids`|||||
-|`icu`||||Missing dependencies: `git` `unoconv`|
+|`hwids`||||Missing dependencies: `git` `unoconv`|
+|`icu`||||gpg: keyserver receive failed: No data|
 |`ifenslave-1.1.0-11`||`reproduced`|||
-|`inetutils`|||||
-|`iproute2`|
-|`iptables`|
+|`inetutils-2.1-1`||`reproduced`|||
+|`iproute2`||||Missing dependencies: `linux-atm`|
+|`iptables-1:1.8.7-1`||`reproduced`|||
+|`iptables-nft-1:1.8.7`||`reproduced`|||
+|`iputils-20210722`||`reproduced`|||
+|`iw-5.9-1`||`reproduced`|||
+|`jfsutils`||||build error|
+|`json-c-0.15-1`||`reproduced`|||
+|`kbd`||||Missing dependencies: `extra-cmake-modules` `python` `mariadb-libs` `postgresql` `qt5-tools` `doxygen` `qt5-doc`|
+|`keyutils-1.6.3-1`||`reproduced`|||
+|`kmod`||||build error|
+|`krb5-1.19.2-1`||`reproduced`|||
+|`ldns-1.7.1-2`||`reproduced`|||
+|`sqlite-3.36.0-1`||`reproduced`|||
+|`lemon-3.36.0-1`||`reproduced`|||
+|`less-1:590-1`||`reproduced`||||
+|`libarchive-3.5.1-1`||`reproduced`||||
+|`libassuan-2.5.5-1`||`reproduced`|||
+|`libcap-2.51-1`||`reproduced`|||
+|`libcap-ng-0.8.2-3`||`reproduced`|||
+|`libedit-20210714_3.1-1`||`reproduced`|||
+|`libelf-0.185-1`||`reproduced`|||
+|`libevent-2.1.12-1`||`reproduced`|||
+|`libffi`||||Build failed|
+|`libgcrypt-1.9.3-1`||`reproduced`|||
+|`libgpg-error-1.42-1`||`reproduced`|||
+|`libgssglue-0.4-4`||`reproduced`|||
+|`libinih-53-1`||`reproduced`|||
+|`libksba-1.6.0-1`||`reproduced`|||
+|`openldap-2.4.59-2`||`reproduced`|||
+|`libldap-2.4.59-2`||`reproduced`|||
+|`libmicrohttpd-0.9.73-1`||`reproduced`|||
+|`libmnl-1.0.4-3`||`reproduced`|||
+|`libmpc-1.2.1-1`||`reproduced`|||
+|`libnetfilter_conntrack-1.0.8-1`||`reproduced`|||
+|`libnfnetlink-1.0.1-4`||`reproduced`|||
+|`libnftnl-1.2.0-1`||`reproduced`|||
+|`libnghttp2-1.44.0-1`|||||
+|`libnl-3.5.0-3`|||||
+|`libnsl-1.3.0-2`|||||
+|`p11-kit-0.24.0-1`|||||
+|`libp11-kit-0.24.0-1`|||||
+|`libpcap-1.10.1-1`|||||
+|`libpipelin-1.5.3-1`|||||
+|`libpsl-0.21.1-1`|||||
+|`libsasl-2.1.27-3`|||||
+|`libsecret`||||Missing dependencies: `docbook-xsl` `gobject-introspection` `vala` `git` `gtk-doc` `meson` `valgrind` `python-dbus` `dbus-glib` `python-gobject` `gjs`|
+|`libssh2`|||[build error](https://gist.github.com/IEAST/d0753c22ae77f1951e7491c3e68d5409)|
+|`libtasn1-4.17.0-1`||`reproduced`|||
+|`libtirpc`|||||
+|`libtool`|||||
+|`libunistring`|||||
+|`libusb`|||||
+|`libxcrypt`|||||
+|`licenses`|||| ERROR: One or more files did not pass the validity check! ERROR: Could not download sources.|
+|`links`||||Missing dependencies: `libtiff` `libpng` `libxt` `librsvg`|
+|`lz4`|||||
+|`lzo`|||||
+|`m4`||||A failure occurred in check().  Aborting...|
+|`make`|||||
+|`man-db`|||||
+|`man-pages`|||||
+|`zlib`|
+|`minizip`|
+|`mlocate`|
+|`mpfr`|
