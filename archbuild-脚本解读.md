@@ -52,10 +52,10 @@ $ asp checkout iana-etc
 
 ```sh
 $ cd iana-etc/trunk/
-$ extra-riscv64-build -- -b /home/dongdong/archriscv/var/cache/pacman/pkg/
+$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/
 ```
 
-这里 `-b` 指定了软件包的下载目录，如果不指定的话会频繁覆盖本机的软件包。这样写的原因是因为 `-b` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
+这里 `-d` 指定了软件包的下载目录，如果不指定的话会频繁覆盖本机的软件包。这样写的原因是因为 `-b` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
 
 最后可以看到包构建完成
 
@@ -219,4 +219,30 @@ fi
 +        -fstack-clash-protection"
 ```
 
+`-march` 指明大型的 64 位电脑，架构
+
+`-fcf-protection` 会调用宏 CET(Control-flow Enforcement Technology) 控制流执行技术，目前只有 x86 gun /linux 中提供一个基于 intel 的 CET 实现
+
+`-mabi` 指定生成的代码符合整数和浮点 ABI，与架构对应
+
 **注意：** 在实际使用中，我们对`makepkg-extra-riscv64.conf`和`pacman-extra-riscv64.conf`的有更多的修改，详情请看肥猫大佬的 archriscv-packages 仓库中的[devtools](https://github.com/felixonmars/archriscv-packages/tree/master/devtools)。
+
+### 补充内容
+
+我们常常在编译软件包的时候并不是一次只编译一个软件包，可能会同时编译多个软件包。
+
+但是我们阅读脚本，会发现他会在编译的时候对要使用的 chroot 进行锁定，这样一次就只能编译一个软件包。
+
+我们查阅 `makechrootpkg`的帮助，发现里面有个参数 `-l`，可以通过`-l`指定 chroot 工作副本的路径，默认值是：当前使用脚本的用户名。我们如果想要同时编译多个软件包，只用在后几个编译命令上用 `-l`指定不一样的名称即可。
+
+例如
+
+```sh
+$ cd devtools/trunk
+$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/
+
+$ cd iana-etc/trunk
+$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/ -l dongdong1
+```
+
+使用上述写法这两个是软件包是可以同时进行编译。
