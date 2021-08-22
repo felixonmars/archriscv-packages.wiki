@@ -1,4 +1,4 @@
-# archbuild 脚本解读（在 Arch Linux x86_64 环境中构建 RISC-V 架构的包）
+# archbuild 脚本解读（在 Arch Linux x86_64 环境中构建 RISC-V 架构的软件包）
 
 ---
 
