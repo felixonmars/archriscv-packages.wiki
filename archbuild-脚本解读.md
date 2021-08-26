@@ -55,7 +55,7 @@ $ cd iana-etc/trunk/
 $ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/
 ```
 
-这里 `-d` 指定了软件包的下载目录，如果不指定的话会频繁覆盖本机的软件包。这样写的原因是因为 `-b` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
+这里 `-d` 指定了软件包的下载目录，如果不指定的话会频繁覆盖本机的软件包。这样写的原因是因为 `-d` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
 
 最后可以看到包构建完成
 
@@ -115,7 +115,7 @@ msg "Building in chroot for [%s] (%s)..." "${repo}" "${arch}"
 exec makechrootpkg -r "${chroots}/${repo}-${arch}" "${makechrootpkg_args[@]}"
 ```
 
-archbuild 的主要代码是上面这一部分，它先判断是否需要清理或者是否存在 chroot，如果需要清理或者不存在 chroot，我们就需要通过 `mkarchroot` 构建一个干净的 chroot。如果存在干净的 chroot，那么我们直接运行`arch-nspawn`来进行 chroot 中软件包的升级。最后我们运行 `makechrootpkg`来在干净环境内进行软件包的构建。
+archbuild 的主要代码是上面这一部分，它先判断是否需要清理或者是否存在 chroot，如果需要清理或者不存在 chroot，我们就需要通过 `mkarchroot` 构建一个干净的 chroot。如果存在 chroot，那么我们直接运行`arch-nspawn`来将 chroot 中软件包还原为仓库中的版本。最后我们运行 `makechrootpkg`来在干净环境内进行软件包的构建。
 
 ### 参数解释
 
