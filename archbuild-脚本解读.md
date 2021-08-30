@@ -48,7 +48,7 @@ $ extra-x86_64-build
 $ asp checkout iana-etc
 ```
 
-2. 使用 `extra-riscv-build` 来构建包
+2. 使用 `extra-riscv64-build` 来构建包
 
 ```sh
 $ cd iana-etc/trunk/
