@@ -6,7 +6,7 @@
 
 ## 安装 devtools
 
-1. 下载 devtools 的构建脚本，这里使用的是 asp 命令。asp 是 devtools 包里的命令，所以需要先使用 `pacman -S devtools`来安装正常的 devtools。
+1. 下载 devtools 的构建脚本，这里使用的是 asp 命令。同时我们需要使用 devtools 软件包里面的 `extra-x86_64-build` 来打我们修改好的 devtools 软件包，所以需要先使用 `pacman -S devtools asp`来安装正常的 devtools 和 asp 软件包。
 
 ```bash
 $ asp checkout devtools
