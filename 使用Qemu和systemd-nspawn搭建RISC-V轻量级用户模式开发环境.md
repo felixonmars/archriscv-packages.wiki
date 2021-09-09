@@ -41,7 +41,7 @@ $ sudo pacman -S qemu-user-static binfmt-qemu-static
 
 Arch Linux 用户不用安装`systemd-container`
 
-**注意：**两个软件包在 archlinuxcn 源里面，如果没有添加 archlinuxcn 仓库的话，请看[Arch Linux 中文社区仓库](https://www.archlinuxcn.org/archlinux-cn-repo-and-mirror/)，添加 archlinuxcn 仓库，然后在安装软件包。
+**注意：** 两个软件包在 archlinuxcn 源里面，如果没有添加 archlinuxcn 仓库的话，请看[Arch Linux 中文社区仓库](https://www.archlinuxcn.org/archlinux-cn-repo-and-mirror/)，添加 archlinuxcn 仓库，然后在安装软件包。
 
 ### 三、配置你的 RISC-V 环境
 
