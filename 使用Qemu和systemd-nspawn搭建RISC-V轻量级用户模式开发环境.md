@@ -21,7 +21,7 @@ QEMU 是一套由法布里斯·贝拉(Fabrice Bellard)所编写的以 GPL 许可
 
 安装 QEMU
 
-#### Deban
+#### Debian
 
 安装`qemu-user-binfmt`,`qemu-user-static`,`systemd-container`
 
