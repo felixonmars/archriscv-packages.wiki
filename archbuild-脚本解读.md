@@ -21,7 +21,7 @@ $ cd devtools/trunk/
 
 $ cp archriscv-packages/devtools/makepkg-riscv64.conf ./
 $ cp archriscv-packages/devtools/pacman-extra-riscv64.conf ./
-$ patch < ~/archriscv-packages/devtools/riscv64.patch
+$ patch -Ni ~/archriscv-packages/devtools/riscv64.patch
 ```
 
 3. 编译。这里使用的是 devtools 包里的 `extra-x86_64-build` 命令。 ~~我打我自己~~
@@ -52,10 +52,10 @@ $ asp checkout iana-etc
 
 ```sh
 $ cd iana-etc/trunk/
-$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/
+$ extra-riscv64-build -- -d /tmp/pkgcache:/var/cache/pacman/pkg/
 ```
 
-这里 `-d` 指定了软件包的下载目录，如果不指定的话会频繁覆盖本机的软件包。这样写的原因是因为 `-d` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
+这里 `-d` 指定了软件包的下载目录，如果不指定的话会试图读写本机 pacman cache 中的软件包，造成打包时软件安装失败的问题。这样写的原因是因为 `-d` 这个参数实际上是传递给 `makepkg` ，在`makechrootpkg`的帮助文档中写到，在`--`之后传递给这个脚本的参数将被传递给`makepkg`。
 
 最后可以看到包构建完成
 
@@ -239,10 +239,10 @@ fi
 
 ```sh
 $ cd devtools/trunk
-$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/
+$ extra-riscv64-build -- -d /tmp/pkgcache:/var/cache/pacman/pkg/
 
 $ cd iana-etc/trunk
-$ extra-riscv64-build -- -d /home/dongdong/archriscv/var/cache/pacman/pkg/ -l dongdong1
+$ extra-riscv64-build -- -d /tmp/pkgcache:/var/cache/pacman/pkg/ -l dongdong1
 ```
 
 使用上述写法这两个是软件包是可以同时进行编译。
