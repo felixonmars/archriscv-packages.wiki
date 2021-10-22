@@ -1,0 +1,53 @@
+## 如何方便地更新 `*sums`
+请使用 `pacman-contrib` 包里的 `updpkgsums` 工具。
+
+## 如何处理 `extra-riscv64-build` 报错
+- **/var/lib/archbuild/extra-riscv64-build/user does not appear to be an Arch chroot**
+
+  删除 `/var/lib/archbuild/extra-riscv64-build/`。
+- 包下载完成后报签名错误
+
+  devtools 的 chroot 共享了主机 OS 的 pacman 包缓存，如果主机 OS 中存在同名同架构同版本的包（一般是架构无关的 any 包）时，chroot 中的 pacman 就会认为包已经存在，不会尝试下载。而 riscv64 chroot 里 pacman 的源与主机 OS 不一样，包的签名也就不一样，因此会出现签名校验失败的错误。
+
+  建议为 chroot 单独创建一个缓存目录（如 `~/.cache/rv64-packages`），并在调用 devtools 时把这个目录挂载进去：
+  ```
+  extra-riscv64-build -- -d ~/.cache/rv64-packages:/var/cache/pacman/pkg
+  ```
+
+## 如何解决编译器 warning/error 导致编译失败的问题
+### 示例情况
+```
+error: format not a string literal and no format arguments [-Werror=format-security]
+```
+```
+Error: redefined symbol cannot be used on reloc
+```
+### 解决办法
+优先检查上游是否已经修复了问题。若已修复，则可以引入对应的 patch。否则，请尝试修复后提交给上游，并引入 patch。
+
+不建议修改 `*FLAGS` 绕过问题。
+
+## 如何处理「升级版本后可以构建成功」的包
+是肥猫的包请告诉肥猫，不是肥猫的包肥猫也没有办法。
+
+## 如何解决 atomic 相关的问题
+这类问题有很多种情况，需要 case by case 处理。
+
+根源：https://github.com/riscv-collab/riscv-gcc/issues/12
+
+### 链接时找不到 `__atomic_*`
+#### 多线程程序，构建系统中只指定了 `-lpthread`
+将对应的 `-lpthread` 改成 `-pthread`。参考 https://github.com/felixonmars/archriscv-packages/pull/193/files
+
+### 程序中显式使用了 `__atomic_*`
+没有定论，如果程序也使用了 `pthread` 请参照上一条。
+
+### 程序判断了 `ATOMIC_*_LOCK_FREE` 宏的值
+例如：https://github.com/percona/percona-server/blob/0ac3e3bfa8e6f5663472257699544aa15b62fdff/storage/temptable/include/temptable/lock_free_type.h#L192
+
+gcc 下暂时没有办法让这个宏的值等于 2，请换 clang 试试。
+
+## 如何在 C 代码中判断 `riscv64`
+```c
+#if defined(__riscv) && __riscv_len == 64
+```
