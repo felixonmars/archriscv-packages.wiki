@@ -43,7 +43,7 @@ Error: redefined symbol cannot be used on reloc
 没有定论，如果程序也使用了 `pthread` 请参照上一条。
 
 ### 程序判断了 `ATOMIC_*_LOCK_FREE` 宏的值
-例如：https://github.com/percona/percona-server/blob/0ac3e3bfa8e6f5663472257699544aa15b62fdff/storage/temptable/include/temptable/lock_free_type.h#L192
+例如：percona-server 的 [lock_free_type.h](https://github.com/percona/percona-server/blob/0ac3e3bfa8e6f5663472257699544aa15b62fdff/storage/temptable/include/temptable/lock_free_type.h#L192)
 
 gcc 下暂时没有办法让这个宏的值等于 2，请换 clang 试试。
 
