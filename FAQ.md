@@ -49,5 +49,5 @@ gcc 下暂时没有办法让这个宏的值等于 2，请换 clang 试试。
 
 ## 如何在 C 代码中判断 `riscv64`
 ```c
-#if defined(__riscv) && __riscv_len == 64
+#if defined(__riscv) && __riscv_xlen == 64
 ```
