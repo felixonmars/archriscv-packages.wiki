@@ -38,6 +38,12 @@ Error: redefined symbol cannot be used on reloc
 ### 链接时找不到 `__atomic_*`
 #### 多线程程序，构建系统中只指定了 `-lpthread`
 将对应的 `-lpthread` 改成 `-pthread`。参考 https://github.com/felixonmars/archriscv-packages/pull/193/files
+###### cmake
+```cmake
+set(THREADS_PREFER_PTHREAD_FLAG ON)
+find_package(Threads REQUIRED)
+target_link_libraries(my_app PRIVATE Threads::Threads)
+```
 
 ### 程序中显式使用了 `__atomic_*`
 没有定论，如果程序也使用了 `pthread` 请参照上一条。
