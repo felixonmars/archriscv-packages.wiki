@@ -62,3 +62,29 @@ gcc 下暂时没有办法让这个宏的值等于 2，请换 clang 试试。
 ```c
 #if defined(__riscv) && __riscv_xlen == 64
 ```
+
+## 如何解决 `__m128` 对齐问题
+
+考虑换用 `alignas(16)`。
+
+## 如何获取 cpu cycle 数量
+
+```cpp
+if defined(__riscv) && __riscv_xlen == 32
+  uint32_t cycles_lo, cycles_hi0, cycles_hi1;
+  // Implemented in assembly because Clang insisted on branching.
+  asm volatile(
+    "rdcycleh %0\n"
+    "rdcycle %1\n"
+    "rdcycleh %2\n"
+    "sub %0, %0, %2\n"
+    "seqz %0, %0\n"
+    "sub %0, zero, %0\n"
+    "and %1, %1, %0\n"
+    : "=r"(cycles_hi0), "=r"(cycles_lo), "=r"(cycles_hi1));
+  return (static_cast<uint64_t>(cycles_hi1) << 32) | cycles_lo;
+#elif defined(__riscv) && __riscv_xlen == 64
+  uint64_t cycles;
+  asm volatile("rdcycle %0" : "=r"(cycles));
+  return cycles;
+```
