@@ -30,6 +30,11 @@ Error: redefined symbol cannot be used on reloc
 ## 如何处理「升级版本后可以构建成功」的包
 是肥猫的包请告诉肥猫，不是肥猫的包肥猫也没有办法。
 
+考虑：
+
+1. 去 Arch 包管理站上 flag outdated
+2. 手动从上游 cherry-pick 有用的 commit，或将有用的 commit 组合成 patch。
+
 ## 如何解决 atomic 相关的问题
 这类问题有很多种情况，需要 case by case 处理。
 
