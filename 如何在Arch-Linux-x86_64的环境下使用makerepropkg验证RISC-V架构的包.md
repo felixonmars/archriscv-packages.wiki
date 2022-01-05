@@ -33,7 +33,7 @@ $ patch   < ./riscv64.patch
 6. 使用 makepkg 打包
 
 ```sh
-$ makepkg
+$ makepkg -s
 ```
 
 7. 使用`pacman -U` 安装本地包
