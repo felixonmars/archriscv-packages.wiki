@@ -30,10 +30,10 @@ $ wget https://raw.githubusercontent.com/felixonmars/archriscv-packages/master/d
 $ patch   < ./riscv64.patch
 ```
 
-6. 使用 makepkg 打包
+6. 使用 extra-x86_64-build 打包
 
 ```sh
-$ makepkg -s
+$ extra-x86_64-build
 ```
 
 7. 使用`pacman -U` 安装本地包
