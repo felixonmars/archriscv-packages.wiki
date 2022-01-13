@@ -73,8 +73,20 @@ $ wget -c https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
 ### 四、启动虚拟机
 
 ```
-$ sudo systemd-nspawn -D /home/tsuibin/archriscv/ --machine archriscv
+$ sudo systemd-nspawn -D ~/archriscv/ --machine archriscv -a -U
 ```
+
+其中 `-a` 用于防止 PID=1 的程序不 reap zombie processes, `-U` 防止 sd-nspawn 内的进程使用 sd-nspawn 外用户的 UID。
+
+```
+$ systemd-nspawn --help
+  -D --directory=PATH       Root directory for the container
+  -M --machine=NAME         Set the machine name for the container
+  -a --as-pid2              Maintain a stub init as PID1, invoke binary as PID2
+  -U --private-users=pick   Run within user namespace, autoselect UID/GID range
+```
+
+更多信息可参考 [systemd-nspawn(1)](https://man.archlinux.org/man/systemd-nspawn.1.en)
 
 ### 五、检查环境及编译一个 RISC-V 程序
 
