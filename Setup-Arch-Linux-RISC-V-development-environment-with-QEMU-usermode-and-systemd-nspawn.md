@@ -1,0 +1,154 @@
+This documentation is available for Arch Linux and Debian for now.
+
+## Install Packages
+
+**Arch Linux**
+
+1. Add [\[archlinuxcn\]](https://github.com/archlinuxcn/repo) repo
+
+Append to `/etc/pacman.conf`:
+
+```
+[archlinuxcn]
+Server = https://repo.archlinuxcn.org/$arch
+```
+
+Add PGP Keys:
+
+```console
+$ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
+```
+
+2. Install packages
+
+```console
+$ sudo pacman -S qemu-user-static binfmt-qemu-static
+```
+
+**Debian**
+
+```console
+$ sudo apt install zstd qemu-user-static systemd-container
+```
+
+where `zstd` for decompressing rootfs, `systemd-container` for running `systemd-nspawn`
+
+## Prepare rootfs
+
+1. Download rootfs
+
+```console
+$ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
+$ sha512sum archriscv-20210601.tar.zst
+6f012a169fe6f1ea15aeb3283091466e7992f78d823951ee2170940fa030e7fa2394aee11bf67c29943d21579ab42d2262a3d5ca973b5de8be779f338ba1dd44  archriscv-20210601.tar.zst
+```
+
+2. Decompress rootfs
+
+**Arch Linux**
+
+```
+$ mkdir archriscv
+$ sudo bsdtar -xvf archriscv-20210601.tar.zst -C archriscv
+```
+
+**Debian**
+
+```
+$ mkdir archriscv
+$ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
+```
+
+## Start and Setup Container
+
+```console
+$ sudo systemd-nspawn -D archriscv -a -U
+```
+
+1. Check the architecture
+
+```console
+# uname -m
+riscv64
+```
+
+2. System upgrade
+
+```console
+# pacman -Syu
+```
+
+3. Install necessary packages
+
+For example, install vim:
+
+```console
+# pacman -S vim
+```
+
+4. Set default editor
+
+```console
+# echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
+```
+
+5. Create a regular user and allow sudo access
+
+```console
+# useradd -m <username>
+```
+
+Then run `visudo`, add under `## User privilege specification`:
+```
+<username> ALL=(ALL) NOPASSWD: ALL
+```
+
+6. Switch to the regular user
+
+```console
+# exec su <username>
+$ cd ~
+$ pwd
+/home/<username>
+$ echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
+```
+
+Now we are all done.
+
+## Compile and Run the First Program
+
+1. Write the program
+
+In `vim hello.c`, write:
+
+```c
+#include <stdio.h>
+
+int main(int argc, char *argv[])
+{
+    printf("Hello RISC-V!\n");
+    return 0;
+}
+```
+
+2. Compile
+
+```console
+$ gcc -o hello hello.c
+```
+
+3. Check the file format
+
+```console
+$ file hello
+hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
+```
+
+`RISC-V` is expected in the output.
+
+4. Run
+
+```console
+$ ./hello
+Hello RISC-V!
+```
