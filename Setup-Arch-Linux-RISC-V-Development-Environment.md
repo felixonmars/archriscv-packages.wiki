@@ -31,7 +31,7 @@ $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
 ```
 
-where `binfmt-qemu-static` to register QEMU interpreter for RISC-V ELF files. `zstd` and `systemd-nspawn` are in the dependency tree of `base` meta packages, so there is no need to install.
+where `binfmt-qemu-static` to register QEMU interpreter for RISC-V ELF files. `zstd` and `systemd-nspawn` are in the dependency tree of `base` meta package, so there is no need to install.
 
 **Debian and Ubuntu**
 
