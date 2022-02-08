@@ -1,6 +1,6 @@
 This documentation helps you set up an Arch Linux RISC-V development environment with QEMU usermode and systemd-nspawn.
 
-This documentation is available for Arch Linux and Debian for now.
+This documentation is available for Arch Linux, Debian and Ubuntu for now.
 
 ## Install Packages
 
@@ -8,12 +8,16 @@ This documentation is available for Arch Linux and Debian for now.
 
 1. Add [\[archlinuxcn\]](https://github.com/archlinuxcn/repo) repo
 
+We will install packages from \[archlinuxcn\] later.
+
 Append to `/etc/pacman.conf`:
 
 ```
 [archlinuxcn]
 Server = https://repo.archlinuxcn.org/$arch
 ```
+
+There is also [a list of public mirrors](https://github.com/archlinuxcn/mirrorlist-repo#readme) available.
 
 Add PGP Keys:
 
@@ -27,13 +31,15 @@ $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
 ```
 
-**Debian**
+where `binfmt-qemu-static` to register QEMU interpreter for RISC-V ELF files. `zstd` and `systemd-nspawn` are in the dependency tree of `base` meta packages, so there is no need to install.
+
+**Debian and Ubuntu**
 
 ```console
 $ sudo apt install zstd qemu-user-static systemd-container
 ```
 
-where `zstd` for decompressing rootfs, `systemd-container` for running `systemd-nspawn`
+where `zstd` for decompressing rootfs, `systemd-container` for running `systemd-nspawn`.
 
 ## Prepare rootfs
 
@@ -54,7 +60,7 @@ $ mkdir archriscv
 $ sudo bsdtar -xvf archriscv-20210601.tar.zst -C archriscv
 ```
 
-**Debian**
+**Debian and Ubuntu**
 
 ```
 $ mkdir archriscv
@@ -64,8 +70,10 @@ $ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
 ## Start and Setup Container
 
 ```console
-$ sudo systemd-nspawn -D archriscv -a -U
+$ sudo systemd-nspawn -D ./archriscv -a -U
 ```
+
+where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as outside the container.
 
 1. Check the architecture
 
@@ -100,18 +108,20 @@ For example, install vim:
 # useradd -m <username>
 ```
 
+where `-m` for create the user's home directory.
+
 Then run `visudo`, add under `## User privilege specification`:
 ```
-<username> ALL=(ALL) NOPASSWD: ALL
+username ALL=(ALL) NOPASSWD: ALL
 ```
 
 6. Switch to the regular user
 
 ```console
-# exec su <username>
+# exec su username
 $ cd ~
 $ pwd
-/home/<username>
+/home/username
 $ echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
