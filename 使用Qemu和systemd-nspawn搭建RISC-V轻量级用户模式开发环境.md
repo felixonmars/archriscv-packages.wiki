@@ -21,12 +21,12 @@ QEMU 是一套由法布里斯·贝拉(Fabrice Bellard)所编写的以 GPL 许可
 
 安装 QEMU
 
-#### Debian
+#### Debian 和 Ubuntu
 
-安装`qemu-user-binfmt`,`qemu-user-static`,`systemd-container`
+安装 `zstd`（用于解压根文件系统）,`qemu-user-static`,`systemd-container`
 
 ```
-$ sudo apt-get install qemu-user-binfmt qemu-user-static systemd-container
+$ sudo apt-get install zstd qemu-user-static systemd-container
 ```
 
 apt-get 命令会自动帮你将依赖的软件包装好
@@ -65,15 +65,11 @@ $ wget -c https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
   $ mkdir archriscv
   $ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
   ```
-  如果没有 zstd，则需要安装，安装命令如下
-  ```
-  $ sudo apt-get install zstd
-  ```
 
 ### 四、启动虚拟机
 
 ```
-$ sudo systemd-nspawn -D ~/archriscv/ --machine archriscv -a -U
+$ sudo systemd-nspawn -D ./archriscv/ --machine archriscv -a -U
 ```
 
 其中 `-a` 用于防止 PID=1 的程序不 reap zombie processes, `-U` 防止 sd-nspawn 内的进程使用 sd-nspawn 外用户的 UID。
