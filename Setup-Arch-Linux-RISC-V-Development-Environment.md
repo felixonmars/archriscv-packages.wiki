@@ -57,14 +57,14 @@ $ sha512sum archriscv-20210601.tar.zst
 
 ```
 $ mkdir archriscv
-$ sudo bsdtar -xvf archriscv-20210601.tar.zst -C archriscv
+$ sudo bsdtar -xf archriscv-20210601.tar.zst -C archriscv
 ```
 
 **Debian and Ubuntu**
 
 ```
 $ mkdir archriscv
-$ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
+$ sudo tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 ```
 
 ## Start and Setup Container
