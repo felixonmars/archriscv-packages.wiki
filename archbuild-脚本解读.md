@@ -12,16 +12,16 @@
 $ asp checkout devtools
 ```
 
-2. 给 devtools 包打 patch，这里需要用到三个文件。[文件地址](https://github.com/felixonmars/archriscv-packages/tree/master/devtools)，建议直接 clone archriscv-packages 这个仓库。
+2. 给 devtools 包打 patch，这里需要用到三个文件。[文件地址](https://github.com/felixonmars/archriscv-packages/tree/master/devtools-riscv64)，建议直接 clone archriscv-packages 这个仓库。
 
 ```sh
 $ git clone git@github.com:felixonmars/archriscv-packages.git
 
 $ cd devtools/trunk/
 
-$ cp archriscv-packages/devtools/makepkg-riscv64.conf ./
-$ cp archriscv-packages/devtools/pacman-extra-riscv64.conf ./
-$ patch -Ni ~/archriscv-packages/devtools/riscv64.patch
+$ cp archriscv-packages/devtools-riscv64/makepkg-riscv64.conf ./
+$ cp archriscv-packages/devtools-riscv64/pacman-extra-riscv64.conf ./
+$ patch -Ni ~/archriscv-packages/devtools-riscv64/riscv64.patch
 ```
 
 3. 编译。这里使用的是 devtools 包里的 `extra-x86_64-build` 命令。 ~~我打我自己~~
