@@ -2,7 +2,7 @@ This documentation aims to help you set up an Arch Linux RISC-V (`riscv64gc`) de
 
 Currently, the documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
-## 1. Install Packages
+## 1. Prepare the Container
 
 **Arch Linux**
 
@@ -25,7 +25,7 @@ After doing so, you need to trust the `archlinuxcn` maintainers' PGP keys to ins
 $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 ```
 
-### 1.2 Install packages
+### 1.2 Install Packages
 
 ```console
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
@@ -41,9 +41,7 @@ $ sudo apt install zstd qemu-user-static systemd-container
 
 where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container from the rootfs.
 
-## 2. Prepare rootfs
-
-### 2.1 Download
+### 1.3 Download the rootfs
 
 ```console
 $ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
@@ -51,7 +49,7 @@ $ sha512sum archriscv-20210601.tar.zst
 6f012a169fe6f1ea15aeb3283091466e7992f78d823951ee2170940fa030e7fa2394aee11bf67c29943d21579ab42d2262a3d5ca973b5de8be779f338ba1dd44  archriscv-20210601.tar.zst
 ```
 
-### 2.2 Decompress
+### 1.4 Decompress the rootfs
 
 **Arch Linux**
 
@@ -69,7 +67,7 @@ $ sudo tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
 
-## 3 Start and Setup the Container
+## 2 Start and Setup the Container
 
 ```console
 $ sudo systemd-nspawn -D ./archriscv -a -U
@@ -77,20 +75,20 @@ $ sudo systemd-nspawn -D ./archriscv -a -U
 
 where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as those used outside the container.
 
-### 3.1 Check the Architecture
+### 2.1 Check the Architecture
 
 ```console
 # uname -m
 riscv64
 ```
 
-### 3.2 System Upgrade
+### 2.2 System Upgrade
 
 ```console
 # pacman -Syu
 ```
 
-### 3.3 (Optional) Install Packages
+### 2.3 (Optional) Install Packages
 
 For example, if you want to install vim:
 
@@ -98,13 +96,13 @@ For example, if you want to install vim:
 # pacman -S vim
 ```
 
-### 3.4 (Optional) Set Default Editor
+### 2.4 (Optional) Set Default Editor
 
 ```console
 # echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
-### 3.5 (Optional) Create a Regular User for Development
+### 2.5 (Optional) Create a Regular User for Development
 
 ```console
 # useradd -m <username>
@@ -118,7 +116,7 @@ Use `visudo` if you'd like to grant sudo privilege for this user, and append thi
 <username> ALL=(ALL) NOPASSWD: ALL
 ```
 
-### 3.6 (Optional) Switch to the Regular User
+### 2.6 (Optional) Switch to the Regular User
 
 ```console
 # exec su username
@@ -128,19 +126,18 @@ $ pwd
 $ echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
-## 4 Compile and Run a Program
+## 3 Compile and Run a Program
 
-> This guide is about compile & run a program manually. If you want to start your development from a git repo or so, jump to 2. Compile for instructions on how to install `git` and other packages needed by your toolchain. If you are trying to create or modify an Arch Linux package (i.e. dealing with a `PKGBUILD`), you may refer to [related ArchWiki pages](https://wiki.archlinux.org/title/Creating_packages).
+> This guide is about compile & run a program manually. If you want to start your development from a git repo or so, jump to 3.2 Compile for instructions on how to install `git` and other packages needed by your toolchain. If you are trying to create or modify an Arch Linux package (i.e. dealing with a `PKGBUILD`), you may refer to [related ArchWiki pages](https://wiki.archlinux.org/title/Creating_packages).
 
-### 4.1 Coding
+### 3.1 Coding
 
 Run `vim hello.c` and type:
 
 ```c
 #include <stdio.h>
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     printf("Hello RISC-V!\n");
     return 0;
 }
@@ -148,7 +145,7 @@ int main(int argc, char *argv[])
 
 Exit with <kbd>esc</kbd> and <kbd>:</kbd><kbd>w</kbd><kbd>q</kbd><kbd>Enter</kbd>, as [this s/o answer](https://stackoverflow.com/a/11828573) suggested :-P
 
-### 4.2 Compile
+### 3.2 Compile
 
 First of all, update your local packages repo data from remote package sources (like `sudo apt-get update`):
 
@@ -170,14 +167,14 @@ Compile your code:
 $ gcc -o hello hello.c
 ```
 
-### 4.3 Check File Format
+### 3.3 Check File Format
 
 ```console
 $ file hello
 hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
 ```
 
-### 4.4 Run the Program
+### 3.4 Run the Program
 
 ```console
 $ ./hello
