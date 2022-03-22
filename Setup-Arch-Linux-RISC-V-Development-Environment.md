@@ -31,7 +31,7 @@ $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
 ```
 
-where `binfmt-qemu-static` to register QEMU interpreter for RISC-V ELF files. `zstd` and `systemd-nspawn` are in the dependency tree of `base` meta package, so there is no need to install.
+where `binfmt-qemu-static` is for registering QEMU interpreter to execute RISC-V ELF files. Other necessary packages like `zstd` and `systemd-nspawn` are listed in the dependency tree of `base` meta package, so they will also be installed by the provided command, hence there's no need to install them explicitly.
 
 **Debian and Ubuntu**
 
@@ -39,7 +39,7 @@ where `binfmt-qemu-static` to register QEMU interpreter for RISC-V ELF files. `z
 $ sudo apt install zstd qemu-user-static systemd-container
 ```
 
-where `zstd` for decompressing rootfs, `systemd-container` for running `systemd-nspawn`.
+where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container using the rootfs.
 
 ## Prepare rootfs
 
