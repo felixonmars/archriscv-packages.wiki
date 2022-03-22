@@ -1,6 +1,6 @@
-This documentation helps you set up an Arch Linux RISC-V development environment with QEMU usermode and systemd-nspawn.
+This documentation aims to help you set up an Arch Linux RISC-V (`riscv64gc`) development environment powered by usermode QEMU and `systemd-nspawn`.
 
-Currently, this documentation contains instructions for Arch Linux, Debian and Ubuntu.
+Currently, the documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
 ## 1. Install Packages
 
