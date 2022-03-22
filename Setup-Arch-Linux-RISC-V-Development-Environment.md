@@ -2,15 +2,15 @@ This documentation helps you set up an Arch Linux RISC-V development environment
 
 Currently, this documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
-## Install Packages
+## 1. Install Packages
 
 **Arch Linux**
 
-1. Add [\[archlinuxcn\]](https://github.com/archlinuxcn/repo) repo
+### 1.1 Add `[archlinuxcn]` Repo Source
 
-We will install packages from \[archlinuxcn\] later.
+We need to install some packages from [\[archlinuxcn\]](https://github.com/archlinuxcn/repo) later.
 
-Append to `/etc/pacman.conf`:
+Append these two lines to `/etc/pacman.conf`:
 
 ```
 [archlinuxcn]
@@ -19,13 +19,13 @@ Server = https://repo.archlinuxcn.org/$arch
 
 There is also [a list of public mirrors](https://github.com/archlinuxcn/mirrorlist-repo#readme) available.
 
-Add PGP Keys:
+After doing so, you need to trust the `archlinuxcn` maintainers' PGP keys to install packages from it:
 
 ```console
 $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 ```
 
-2. Install packages
+### 1.2 Install packages
 
 ```console
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
@@ -39,11 +39,11 @@ where `binfmt-qemu-static` is for registering QEMU interpreter to execute RISC-V
 $ sudo apt install zstd qemu-user-static systemd-container
 ```
 
-where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container using the rootfs.
+where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container from the rootfs.
 
-## Prepare rootfs
+## 2. Prepare rootfs
 
-1. Download rootfs
+### 2.1 Download
 
 ```console
 $ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
@@ -51,7 +51,7 @@ $ sha512sum archriscv-20210601.tar.zst
 6f012a169fe6f1ea15aeb3283091466e7992f78d823951ee2170940fa030e7fa2394aee11bf67c29943d21579ab42d2262a3d5ca973b5de8be779f338ba1dd44  archriscv-20210601.tar.zst
 ```
 
-2. Decompress rootfs
+### 2.2 Decompress
 
 **Arch Linux**
 
@@ -67,71 +67,74 @@ $ mkdir archriscv
 $ sudo tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 ```
 
-## Start and Setup Container
+`tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
+
+## 3 Start and Setup the Container
 
 ```console
 $ sudo systemd-nspawn -D ./archriscv -a -U
 ```
 
-where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as outside the container.
+where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as those used outside the container.
 
-1. Check the architecture
+### 3.1 Check the Architecture
 
 ```console
 # uname -m
 riscv64
 ```
 
-2. System upgrade
+### 3.2 System Upgrade
 
 ```console
 # pacman -Syu
 ```
 
-3. Install necessary packages
+### 3.3 (Optional) Install Packages
 
-For example, install vim:
+For example, if you want to install vim:
 
 ```console
 # pacman -S vim
 ```
 
-4. Set default editor
+### 3.4 (Optional) Set Default Editor
 
 ```console
 # echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
-5. Create a regular user and allow sudo access
+### 3.5 (Optional) Create a Regular User for Development
 
 ```console
 # useradd -m <username>
 ```
 
-where `-m` for create the user's home directory.
+where `-m` means to create a home directory for the user to be added.
 
-Then run `visudo`, add under `## User privilege specification`:
+Use `visudo` if you'd like to grant sudo privilege for this user, and append this line under `## User privilege specification`:
+
 ```
-username ALL=(ALL) NOPASSWD: ALL
+<username> ALL=(ALL) NOPASSWD: ALL
 ```
 
-6. Switch to the regular user
+### 3.6 (Optional) Switch to the Regular User
 
 ```console
 # exec su username
 $ cd ~
 $ pwd
-/home/username
+/home/<username>
 $ echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
-Now we are all done.
+## 4 Compile and Run a Program
 
-## Compile and Run the First Program
+> This guide is about compile & run a program manually. If you want to start your development from a git repo or so, jump to 2. Compile for instructions on how to install `git` and other packages needed by your toolchain. If you are trying to create or modify an Arch Linux package (i.e. dealing with a `PKGBUILD`), you may refer to [related ArchWiki pages](https://wiki.archlinux.org/title/Creating_packages).
 
-1. Write the program
+### 4.1 Coding
 
-In `vim hello.c`, write:
+Run `vim hello.c` and type:
 
 ```c
 #include <stdio.h>
@@ -143,22 +146,38 @@ int main(int argc, char *argv[])
 }
 ```
 
-2. Compile
+Exit with <kbd>esc</kbd> and <kbd>:</kbd><kbd>w</kbd><kbd>q</kbd><kbd>Enter</kbd>, as [this s/o answer](https://stackoverflow.com/a/11828573) suggested :-P
+
+### 4.2 Compile
+
+First of all, update your local packages repo data from remote package sources (like `sudo apt-get update`):
+
+```console
+$ sudo pacman -Sy
+```
+
+You should run this prior to any attempt to install a package, unless you are sure that your local copy of package info is up-to-date.
+
+Then, install your development toolchain:
+
+```console
+$ sudo pacman -S gcc cmake foo bar bah
+```
+
+Compile your code:
 
 ```console
 $ gcc -o hello hello.c
 ```
 
-3. Check the file format
+### 4.3 Check File Format
 
 ```console
 $ file hello
 hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
 ```
 
-`RISC-V` is expected in the output.
-
-4. Run
+### 4.4 Run the Program
 
 ```console
 $ ./hello
