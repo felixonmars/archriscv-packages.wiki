@@ -224,7 +224,7 @@ fi
 
 `-mabi` 指定生成的代码符合整数和浮点 ABI，与架构对应
 
-**注意：** 在实际使用中，我们对`makepkg-extra-riscv64.conf`和`pacman-extra-riscv64.conf`的有更多的修改，详情请看肥猫大佬的 archriscv-packages 仓库中的[devtools](https://github.com/felixonmars/archriscv-packages/tree/master/devtools)。
+**注意：** 在实际使用中，我们对`makepkg-extra-riscv64.conf`和`pacman-extra-riscv64.conf`的有更多的修改，详情请看肥猫大佬的 archriscv-packages 仓库中的[devtools](https://github.com/felixonmars/archriscv-packages/tree/master/devtools-riscv64)。
 
 ### 补充内容
 
