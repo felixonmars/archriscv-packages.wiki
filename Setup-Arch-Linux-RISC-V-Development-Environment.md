@@ -2,6 +2,8 @@ This documentation aims to help you set up an Arch Linux RISC-V (`riscv64gc`) de
 
 Currently, the documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
+**Caution: If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this passage. The following instruction is for x86_64, etc. users.**
+
 ## 1. Prepare the Container
 
 **Arch Linux**
@@ -179,4 +181,30 @@ hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically 
 ```console
 $ ./hello
 Hello RISC-V!
+```
+
+---
+
+For native RISC-V board users:
+
+Edit your `/etc/pacman.conf` with the following settings:
+
+```
+[core]
+Server = https://archriscv.felixc.at/repo/$repo
+
+[extra]
+Server = https://archriscv.felixc.at/repo/$repo
+
+[community]
+Server = https://archriscv.felixc.at/repo/$repo
+
+[unsupported]
+Server = https://archriscv.felixc.at/repo/$repo
+```
+
+Then, add the packager's public key to your keyring:
+
+```shell
+$ pacman-key --recv-keys "B5971F2C5C10A9A08C60030F786C63F330D7CB92"  # Always grab the latest key ID from https://archlinux.org/people/developers/#felixonmars
 ```
