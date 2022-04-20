@@ -43,7 +43,7 @@ $ sudo apt install zstd qemu-user-static systemd-container
 
 where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container from the rootfs.
 
-### 1.3 Download the rootfs
+### 1.3 Download rootfs
 
 ```console
 $ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
@@ -51,7 +51,9 @@ $ sha512sum archriscv-20210601.tar.zst
 6f012a169fe6f1ea15aeb3283091466e7992f78d823951ee2170940fa030e7fa2394aee11bf67c29943d21579ab42d2262a3d5ca973b5de8be779f338ba1dd44  archriscv-20210601.tar.zst
 ```
 
-### 1.4 Decompress the rootfs
+`root` user's password is `sifive`, but probably you don't need it if you are creating a container with this rootfs to `chroot` into it later.
+
+### 1.4 Decompress rootfs
 
 **Arch Linux**
 
@@ -69,7 +71,7 @@ $ sudo tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
 
-## 2 Start and Setup the Container
+## 2 Start and Setup a Container
 
 ```console
 $ sudo systemd-nspawn -D ./archriscv -a -U
@@ -77,7 +79,7 @@ $ sudo systemd-nspawn -D ./archriscv -a -U
 
 where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as those used outside the container.
 
-### 2.1 Check the Architecture
+### 2.1 Check Architecture
 
 ```console
 # uname -m
@@ -118,7 +120,7 @@ Use `visudo` if you'd like to grant sudo privilege for this user, and append thi
 <username> ALL=(ALL) NOPASSWD: ALL
 ```
 
-### 2.6 (Optional) Switch to the Regular User
+### 2.6 (Optional) Switch to a Regular User
 
 ```console
 # exec su username
@@ -145,9 +147,9 @@ int main(int argc, char *argv[]) {
 }
 ```
 
-Exit with <kbd>esc</kbd> and <kbd>:</kbd><kbd>w</kbd><kbd>q</kbd><kbd>Enter</kbd>, as [this s/o answer](https://stackoverflow.com/a/11828573) suggested :-P
+Exit with <kbd>esc</kbd> and <kbd>:</kbd><kbd>w</kbd><kbd>q</kbd><kbd>Enter</kbd>, as [this S/O answer](https://stackoverflow.com/a/11828573) suggested :-P
 
-### 3.2 Compile
+### 3.2 Compilation
 
 First of all, update your local packages repo data from remote package sources (like `sudo apt-get update`):
 
@@ -169,14 +171,14 @@ Compile your code:
 $ gcc -o hello hello.c
 ```
 
-### 3.3 Check File Format
+### 3.3 Checking for File Format
 
 ```console
 $ file hello
 hello: ELF 64-bit LSB pie executable, UCB RISC-V, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-riscv64-lp64d.so.1, BuildID[sha1]=4a75c57e4e99654dca0d6dc91689dffbbe7dc581, for GNU/Linux 4.15.0, not stripped
 ```
 
-### 3.4 Run the Program
+### 3.4 Running the Program
 
 ```console
 $ ./hello
