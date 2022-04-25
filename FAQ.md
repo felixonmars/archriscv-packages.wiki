@@ -13,6 +13,17 @@
   ```
   extra-riscv64-build -- -d ~/.cache/rv64-packages:/var/cache/pacman/pkg
   ```
+- 一些由 qemu 本身导致的问题，而开发板能编译通过
+
+  在  telegram bot 上 使用 `/mark` 命令标记对应的包，例如：
+
+  ```
+  /mark wayland noqemu
+  ```
+
+  > 1. [*能 patch 使用 generic 分支的就不要 noqemu，如果 qemu 过不了板子能过，不要修*](https://riscv-notes.sh1mar.in/docs/record/collection?_highlight=noqe#noqemu)
+
+  > 2. [*将 wayland 添加到 qemu user blacklist*](https://github.com/felixonmars/archriscv-packages/pull/1219/files)
 
 ## 如何解决编译器 warning/error 导致编译失败的问题
 ### 示例情况
