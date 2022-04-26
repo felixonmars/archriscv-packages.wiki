@@ -1,6 +1,46 @@
-Welcome to the archriscv-packages wiki!
+**Welcome to the archriscv-packages wiki! / 欢迎来到 archriscv-packages 百科！**
 
-Images
-======
+## 项目负责人 / Maintainers
+- Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
 
-https://archriscv.felixc.at/images/
+## 项目地址 / Repository
+https://github.com/felixonmars/archriscv-packages
+
+## 签名密钥 / GPG Keyring
+
+[0xB5971F2C5C10A9A08C60030F786C63F330D7CB92](https://keys.openpgp.org/vks/v1/by-fingerprint/B5971F2C5C10A9A08C60030F786C63F330D7CB92)
+
+**如果正在使用 Arch Linux 则肥猫的 Key 已经在 archlinux-keyring 中**
+
+## 镜像站 / Mirrors
+
+- 加拿大 / Canada
+    - 肥猫 (主站 / Main): https://archriscv.felixc.at/
+- 罗马尼亚 / Romania
+    - 肥猫: https://mirrors.felixc.at/archriscv/
+- 中国 / China
+    - 中科院软件研究所: https://mirror.iscas.ac.cn/archriscv/
+    - 南方科技大学: https://mirrors.sustech.edu.cn/archriscv/
+    - 武汉大学 (仅教育网 / CERNET only): https://mirrors.wsyu.edu.cn/archriscv/
+
+### 目录结构 / Directory Structure
+|目录 / Directory |描述 / Description |
+| :--: | :--: |
+| /images | rootfs 基本环境 / rootfs stage tarball |
+| /repo | 二进制包仓库 / binary repository |
+
+## 移植进程 / Porting Progress
+
+https://archriscv.felixc.at/.status/status.htm
+
+### 常见状态 / Common Status
+|状态名 / Name | 描述 / Description |
+| :--: | :--: |
+| 2.6.1-1 -> 2.6.1-2 | 正常版本迭代 / Update |
+| FTBFS | 无法从源代码直接构建 / Fails To Build From Source |
+| Dependency '*' not satisfied. | 依赖不满足 |
+| Leaf package, port it! | 无关联依赖包，可直接移植 |
+
+## 贡献指南 / Contributing
+
+[TODO]
