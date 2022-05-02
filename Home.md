@@ -44,3 +44,7 @@ https://archriscv.felixc.at/.status/status.htm
 ## 贡献指南 / Contributing
 
 [TODO]
+
+## 常见 FTBFS 错误合集
+
+<https://riscv-notes.sh1mar.in/docs/record/collection>
