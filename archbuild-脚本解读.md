@@ -6,7 +6,7 @@
 
 ## 安装 devtools
 
-**注：现在可以从 ArchLinuxCN 源中安装 `devtools-riscv64` 软件包，不需要通过下面方式手工打造。**
+**注：现在可以从 ArchLinuxCN 源中安装 `devtools-riscv64` 软件包，不需要通过以往手工打造的方式来安装。**
 
 ```bash
 sudo pacman -S devtools-riscv64
