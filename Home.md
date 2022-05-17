@@ -21,7 +21,7 @@ https://github.com/felixonmars/archriscv-packages
 - 中国 / China
     - 中科院软件研究所: https://mirror.iscas.ac.cn/archriscv/
     - 南方科技大学: https://mirrors.sustech.edu.cn/archriscv/
-    - 武汉大学 (仅教育网 / CERNET only): https://mirrors.wsyu.edu.cn/archriscv/
+    - 武昌首义学院 (仅教育网 / CERNET only): https://mirrors.wsyu.edu.cn/archriscv/
 
 ### 目录结构 / Directory Structure
 |目录 / Directory |描述 / Description |
