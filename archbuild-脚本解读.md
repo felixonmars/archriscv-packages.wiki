@@ -6,7 +6,9 @@
 
 ## 安装 devtools
 
-注：现在可以从 ArchLinuxCN 源中安装 `devtools-riscv64` 软件包，不需要通过下面方式手工打造，`yay -Sy devtools-riscv64`
+> **注：现在可以从 ArchLinuxCN 源中安装 `devtools-riscv64` 软件包，不需要通过下面方式手工打造，`yay -Sy devtools-riscv64`**
+>
+> ArchLinuxCN 源添加说明：<https://github.com/archlinuxcn/repo#usage>
 
 1. 下载 devtools 的构建脚本，这里使用的是 asp 命令。同时我们需要使用 devtools 软件包里面的 `extra-x86_64-build` 来打我们修改好的 devtools 软件包，所以需要先使用 `pacman -S devtools asp`来安装正常的 devtools 和 asp 软件包。
 
