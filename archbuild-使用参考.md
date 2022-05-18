@@ -82,6 +82,9 @@
 
 比如我们目前正在做的 riscv64 移植工作，需要在 x86_64 环境下编译 riscv64 的程序，我们可以这样做：
 
+<details>
+<summary>过时内容</summary>
+
 1. 首先创建软连接将文件 extra-riscv64-build 链接到 archbuild (/usr/bin/extra-riscv64-build -> archbuild )
 
    ```
@@ -91,7 +94,9 @@
    ```
    $ sudo ln -s archbuild extra-riscv64-build
    ```
+</details>
 
+1. 导入 Arch Linux CN 源，安装 `devtools-riscv64`
 2. 进入到你要打包的软件目录,目录下需要由 PKGBUILD 文件，执行如下命令
 
    ```
@@ -103,7 +108,12 @@
    - `--` 将参数传递到 `extra-riscv64-build` 程序的下一层（实际上是给了 `makechrootpkg` 这个程序）
    - `-d` 以读写的方式绑定目录到打包 `build chroot` (将/tmp/cache 用来保存下载的软件包，使用前需要先创建这个目录，不然会报错)
 
----
+> Tips: 如果遇到如 `/var/lib/archbuild/extra-riscv64/root does not appear to be an Arch chroot`，
+> 或者 `invalid or corrupted package`
+> 你可以给 archbuild 带上 `-c` 参数： `extra-riscv64-build -c -- -d .....`
+>
+> - `-c` 参数会检查当前是否有其他用户正在运行 archbuild，如果没有会清理掉 `/var/lib/archbuild/extra-riscv64/` 目录下的
+> 所有目录和 `*.lock` 文件。
 
 ### 待补充
 
