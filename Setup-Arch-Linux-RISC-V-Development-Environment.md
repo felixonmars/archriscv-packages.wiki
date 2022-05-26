@@ -61,14 +61,14 @@ If you have poor connectivity to reach archriscv.felixc.at, you can also downloa
 
 ```
 $ mkdir archriscv
-$ sudo bsdtar -xf archriscv-20210601.tar.zst -C archriscv
+$ bsdtar -xf archriscv-20210601.tar.zst -C archriscv
 ```
 
 **Debian and Ubuntu**
 
 ```
 $ mkdir archriscv
-$ sudo tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
+$ tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 ```
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
