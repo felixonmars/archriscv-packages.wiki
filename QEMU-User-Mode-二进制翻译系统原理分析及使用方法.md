@@ -115,3 +115,10 @@ echo ':DOSWin:M::MZ::/usr/local/bin/wine:' > register
 Java(tm) Binary Kernel Support for Linux v1.03 Java(tm)
 * [https://www.kernel.org/doc/html/latest/admin-guide/java.html](https://www.kernel.org/doc/html/latest/admin-guide/java.html)
 
+# 当前 qemu user 的一些几乎无法维护的问题
+
+现在我们遇到好几个 qemu 挂死的版本，我们维护了好几个版本
+1. 首先是这个 always-malloc，我们手打了个 glib，稍微缓解了一些 https://github.com/ZenithalHourlyRate/glib
+2. 然后 qemu 在 futex pi 这个 syscall 上翻译不行，这在某些 glibc 版本下会导致 pthread 挂（影响所有 qemu-user 版本，不只 riscv），然后粗糙搓了一个 https://github.com/ZenithalHourlyRate/qemu
+3. 我们还发现一些情况下进程会 Z 掉（打 rust 的时候），我们猜测和这个 issue 有关 https://gitlab.com/qemu-project/qemu/-/issues/140，但看起来非常 non-trivial 不好修，称其为 vfork 吧
+4. 在 always-malloc 修了以后，我们依然会遇到和 1 一样的 futex hang 的问题（打 go 的时候），我们还没调查咋回事
