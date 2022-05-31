@@ -28,3 +28,7 @@ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 # 下载 devtools
 sudo pacman -S devtools-riscv64
 ```
+
+## QEMU
+
+在平常调试的时候，你可能需要一个虚拟机环境。你可以参考这一篇 [Wiki](https://github.com/felixonmars/archriscv-packages/wiki/%E4%BD%BF%E7%94%A8Qemu%E5%92%8Csystemd-nspawn%E6%90%AD%E5%BB%BARISC-V%E8%BD%BB%E9%87%8F%E7%BA%A7%E7%94%A8%E6%88%B7%E6%A8%A1%E5%BC%8F%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83) 来搭建 QEMU user 虚拟机。如果你需要 QEMU system 虚拟机，可以参考使用 [CoelacanthusHex/archriscv-scriptlet](https://github.com/CoelacanthusHex/archriscv-scriptlet)的脚本。
