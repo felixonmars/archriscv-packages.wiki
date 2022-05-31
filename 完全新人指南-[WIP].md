@@ -20,9 +20,9 @@ Arch Linux 里软件打包的脚本是一个 PKGBUILD 文件，其本质是一�
 
 ```bash
 # 添加源
-echo "
+echo '
 [archlinuxcn]
-Server = https://repo.archlinuxcn.org/$arch" >> /etc/pacman.conf" && \
+Server = https://repo.archlinuxcn.org/$arch' >> /etc/pacman.conf && \
 sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 
 # 下载 devtools
