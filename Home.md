@@ -2,7 +2,7 @@
 
 ## 贡献指南 / Contributing
 
-如果你是第一次贡献这个项目，可以从这里开始：[完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97-%5BWIP%5D)
+如果你是第一次贡献这个项目，可以从这里开始：[完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
 
 ## 项目负责人 / Maintainers
 - Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
