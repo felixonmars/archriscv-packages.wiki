@@ -2,7 +2,7 @@
 
 ## 贡献指南 / Contributing
 
-[TODO]
+如果你是第一次贡献这个项目，可以从这里开始：[TODO]()
 
 ## 项目负责人 / Maintainers
 - Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
