@@ -4,11 +4,13 @@ Currently, the documentation contains instructions for Arch Linux, Debian and Ub
 
 **Caution: If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this passage. The following instruction is for x86_64, etc. users.**
 
-## 1. Prepare the Container
+## 1 Prepare the Container
 
-**Arch Linux**
+### 1.1 Install Packages
 
-### 1.1 Add `[archlinuxcn]` Repo Source
+#### For Arch Linux
+
+**Add `[archlinuxcn]` Repo Source**
 
 We need to install some packages from [\[archlinuxcn\]](https://github.com/archlinuxcn/repo) later.
 
@@ -27,7 +29,7 @@ After doing so, you need to trust the `archlinuxcn` maintainers' PGP keys to ins
 $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 ```
 
-### 1.2 Install Packages
+**Install Packages**
 
 ```console
 $ sudo pacman -S qemu-user-static binfmt-qemu-static
@@ -35,7 +37,7 @@ $ sudo pacman -S qemu-user-static binfmt-qemu-static
 
 where `binfmt-qemu-static` is for registering QEMU interpreter to execute RISC-V ELF files. Other necessary packages like `zstd` and `systemd-nspawn` are listed in the dependency tree of `base` meta package, so they will also be installed by the provided command, hence there's no need to install them explicitly.
 
-**Debian and Ubuntu**
+#### For Debian and Ubuntu
 
 ```console
 $ sudo apt install zstd qemu-user-static systemd-container
@@ -43,7 +45,7 @@ $ sudo apt install zstd qemu-user-static systemd-container
 
 where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarball, and `systemd-container` is for the `systemd-nspawn` command, which we'll use later to spawn a container from the rootfs.
 
-### 1.3 Download rootfs
+### 1.2 Download rootfs
 
 ```console
 $ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
@@ -55,7 +57,7 @@ If you have poor connectivity to reach archriscv.felixc.at, you can also downloa
 
 `root` user's password is `sifive`, but probably you don't need it if you are creating a container with this rootfs to `chroot` into it later.
 
-### 1.4 Decompress rootfs
+### 1.3 Decompress rootfs
 
 **Arch Linux**
 
