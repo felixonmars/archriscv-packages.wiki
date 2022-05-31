@@ -8,6 +8,8 @@ Currently, the documentation contains instructions for Arch Linux, Debian and Ub
 
 ### 1.1 Install Packages
 
+*If you are using Ubuntu/Debian as the host OS, skip to "For Debian and Ubuntu".*
+
 #### For Arch Linux
 
 **Add `[archlinuxcn]` Repo Source**
