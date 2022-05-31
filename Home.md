@@ -6,6 +6,7 @@
 
 接下来：
 
+  - [申请使用性能更好的编译机](https://github.com/felixonmars/archriscv-packages/wiki/%E5%9F%BA%E5%BB%BA%E7%94%B3%E8%AF%B7)
   - 了解工作群的[机器人使用指南](https://riscv-notes.sh1mar.in/docs/guide/build-guide#qa)
   - 了解工会页的一些[隐藏查询技巧](https://riscv-notes.sh1mar.in/docs/guide/build-guide#%E5%B7%A5%E4%BC%9A%E9%A1%B5%E7%9A%84%E5%8F%AF%E7%94%A8%E6%9F%A5%E8%AF%A2%E5%8F%82%E6%95%B0)
   - 了解我们的约定俗成的[工作流](https://riscv-notes.sh1mar.in/docs/guide/PR-guide)
