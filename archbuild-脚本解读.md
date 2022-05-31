@@ -9,6 +9,13 @@
 **注：现在可以从 ArchLinuxCN 源中安装 `devtools-riscv64` 软件包，不需要通过以往手工打造的方式来安装。**
 
 ```bash
+# 添加源
+echo '
+[archlinuxcn]
+Server = https://repo.archlinuxcn.org/$arch' >> /etc/pacman.conf && \
+sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
+
+# 下载 devtools
 sudo pacman -S devtools-riscv64
 ```
 
