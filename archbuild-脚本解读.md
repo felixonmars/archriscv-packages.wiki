@@ -21,6 +21,8 @@ sudo pacman -S devtools-riscv64
 
 ArchLinuxCN 源添加说明：<https://github.com/archlinuxcn/repo#usage>
 
+<sub><a href="https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97">🔙 返回新人指南</a></sub>
+
 <details>
 <summary markdown="span">手动打 Patch 说明</summary>
 
