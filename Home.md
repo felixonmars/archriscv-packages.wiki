@@ -4,6 +4,13 @@
 
 如果你是第一次贡献这个项目，可以从这里开始：[完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
 
+接下来：
+
+  - 了解工作群的[机器人使用指南](https://riscv-notes.sh1mar.in/docs/guide/build-guide#qa)
+  - 了解工会页的一些[隐藏查询技巧](https://riscv-notes.sh1mar.in/docs/guide/build-guide#%E5%B7%A5%E4%BC%9A%E9%A1%B5%E7%9A%84%E5%8F%AF%E7%94%A8%E6%9F%A5%E8%AF%A2%E5%8F%82%E6%95%B0)
+  - 了解我们的约定俗成的[工作流](https://riscv-notes.sh1mar.in/docs/guide/PR-guide)
+  - 如果你遇到了不知道怎么解决的问题，可以参考这篇[问题收录](https://riscv-notes.sh1mar.in/docs/record/collection)，右上角可以进行中文分词搜索。
+
 ## 项目负责人 / Maintainers
 - Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
 
