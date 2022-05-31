@@ -16,4 +16,15 @@
 
 Arch Linux 里软件打包的脚本是一个 PKGBUILD 文件，其本质是一个 shell 脚本。如果你不熟悉 PKGBUILD 脚本的内容，可以在 [Arch Linux Wiki](https://wiki.archlinux.org/title/PKGBUILD) 阅读学习。如果你不熟悉打包流程，可以参考 [Creating packages](https://wiki.archlinux.org/title/Creating_packages) 。在本仓库工作的过程中我们会默认你已经有了基础的打包知识基础。
 
-想要
+为了[在干净的环境下打包](https://wiki.archlinux.org/title/DeveloperWiki:Building_in_a_clean_chroot)，Arch Linux 提供了 [devtools](https://archlinux.org/packages/extra/any/devtools/) 工具。而我们需要为 RISC-V 架构[适配](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB#%E5%AE%89%E8%A3%85-devtools)的 devtools。这个特殊版本的 devtools 在 Arch Linux CN 上有提前修改打包好的版本，你可以添加 [Arch Linux CN](https://github.com/archlinuxcn/repo#usage) 源并使用 pacman 下载。
+
+```bash
+# 添加源
+echo "
+[archlinuxcn]
+Server = https://repo.archlinuxcn.org/$arch" >> /etc/pacman.conf" && \
+sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
+
+# 下载 devtools
+sudo pacman -S devtools-riscv64
+```
