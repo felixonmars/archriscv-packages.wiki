@@ -1,5 +1,9 @@
 **Welcome to the archriscv-packages wiki! / 欢迎来到 archriscv-packages 百科！**
 
+## 贡献指南 / Contributing
+
+[TODO]
+
 ## 项目负责人 / Maintainers
 - Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
 
@@ -40,10 +44,6 @@ https://archriscv.felixc.at/.status/status.htm
 | FTBFS | 无法从源代码直接构建 / Fails To Build From Source |
 | Dependency '*' not satisfied. | 依赖不满足 |
 | Leaf package, port it! | 无关联依赖包，可直接移植 |
-
-## 贡献指南 / Contributing
-
-[TODO]
 
 ## 常见 FTBFS 错误合集
 
