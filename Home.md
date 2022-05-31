@@ -52,7 +52,3 @@ https://archriscv.felixc.at/.status/status.htm
 | FTBFS | 无法从源代码直接构建 / Fails To Build From Source |
 | Dependency '*' not satisfied. | 依赖不满足 |
 | Leaf package, port it! | 无关联依赖包，可直接移植 |
-
-## 常见 FTBFS 错误合集
-
-<https://riscv-notes.sh1mar.in/docs/record/collection>
