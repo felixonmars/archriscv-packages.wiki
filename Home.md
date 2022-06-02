@@ -10,6 +10,7 @@
   - 了解工作群的[机器人使用指南](https://github.com/felixonmars/archriscv-packages/wiki/%E7%BE%A4%E7%BB%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   - 了解公会页的一些[隐藏查询技巧](https://riscv-notes.sh1mar.in/docs/guide/build-guide#%E5%B7%A5%E4%BC%9A%E9%A1%B5%E7%9A%84%E5%8F%AF%E7%94%A8%E6%9F%A5%E8%AF%A2%E5%8F%82%E6%95%B0)
   - 了解我们的约定俗成的[工作流](https://riscv-notes.sh1mar.in/docs/guide/PR-guide)
+  - 了解一些[常见的错误和我们的维护方式](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E7%BA%A6%E5%AE%9A%E4%BF%97%E6%88%90%E7%9A%84%E4%BF%AE%E5%A4%8D%E6%96%B9%E5%BC%8F)
   - 如果你遇到了不知道怎么解决的问题，可以参考这篇[问题收录](https://riscv-notes.sh1mar.in/docs/record/collection)，可以在右上角搜索框进行中文分词搜索。
 
 ## 项目负责人 / Maintainers
