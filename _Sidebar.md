@@ -6,7 +6,7 @@
   - [编译机使用申请](https://github.com/felixonmars/archriscv-packages/wiki/%E5%9F%BA%E5%BB%BA%E7%94%B3%E8%AF%B7)
   - [公会页使用技巧](https://github.com/felixonmars/archriscv-packages/wiki/%E5%85%AC%E4%BC%9A%E9%A1%B5%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7)
   - [机器人使用技巧](https://github.com/felixonmars/archriscv-packages/wiki/%E7%BE%A4%E7%BB%84%E6%9C%BA%E5%99%A8%E4%BA%BA%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
-  - [我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E7%BA%A6%E5%AE%9A%E4%BF%97%E6%88%90%E7%9A%84%E4%BF%AE%E5%A4%8D%E6%96%B9%E5%BC%8F)
+  - [我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
   - [需要熟知的概念(WIP)]()
 * **其他参考资料**
 <ul><ul>
