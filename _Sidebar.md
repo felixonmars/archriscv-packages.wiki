@@ -9,7 +9,9 @@
   - [我们的工作习惯]()
   - [需要熟知的概念]()
 * **其他参考资料**
-<ul><ul><li>
+<ul><ul>
+
+<li>
 <details>
     <summary markdown="span">工具类</summary>
 
@@ -24,10 +26,19 @@
   - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
 
 </details>
-</li></ul></ul>
+</li>
 
-  - 资源类
-    * [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
-    * [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
+<li>
+<details>
+    <summary markdown="span">资源类</summary>
+
+* [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
+* [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
+
+</details>
+</li>
+
+</ul></ul>
+    
 
 * 问题合集
