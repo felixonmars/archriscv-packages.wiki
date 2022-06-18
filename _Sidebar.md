@@ -4,7 +4,7 @@
 * **新人指引**
   - [手把手入门指引](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
   - [编译机使用申请](https://github.com/felixonmars/archriscv-packages/wiki/%E5%9F%BA%E5%BB%BA%E7%94%B3%E8%AF%B7)
-  - [公会页使用技巧]()
+  - [公会页使用技巧](https://github.com/felixonmars/archriscv-packages/wiki/%E5%85%AC%E4%BC%9A%E9%A1%B5%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7)
   - [机器人使用技巧]()
   - [我们的工作习惯]()
   - [需要熟知的概念]()
