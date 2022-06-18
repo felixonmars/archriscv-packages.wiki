@@ -1,4 +1,4 @@
-<img src="https://user-images.githubusercontent.com/30021675/174426111-92ca64e5-8854-4490-93bc-22724c261143.png" width=8% alt="heading"/>
+<img src="https://user-images.githubusercontent.com/30021675/174426111-92ca64e5-8854-4490-93bc-22724c261143.png" alt="heading"/>
 
 
 * 新人指引
