@@ -26,6 +26,10 @@ https://github.com/felixonmars/archriscv-packages
 
 **如果正在使用 Arch Linux 则肥猫的 Key 已经在 archlinux-keyring 中**
 
+## 团队工作群
+
+[TG (需审核）](https://t.me/+A7KlWkQiihw1Mzhl)
+
 ## 镜像站 / Mirrors
 
 - 加拿大 / Canada
