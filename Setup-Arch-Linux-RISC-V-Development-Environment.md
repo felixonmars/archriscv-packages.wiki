@@ -2,7 +2,7 @@ This documentation aims to help you set up an Arch Linux RISC-V (`riscv64gc`) de
 
 Currently, the documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
-**Caution: If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this passage. The following instruction is for x86_64, etc. users.**
+**Caution: If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this page. The following instruction is for x86_64, etc. users.**
 
 ## 1 Prepare the Container
 
