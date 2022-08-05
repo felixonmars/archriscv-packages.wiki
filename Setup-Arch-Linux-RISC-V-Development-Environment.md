@@ -85,7 +85,7 @@ $ tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
 $ sudo systemd-nspawn -D ./archriscv -a -U
 ```
 
-where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 doesn't reap zombie children, `-U` for preventing processes in container to use the same UID range as those used outside the container.
+where `-D` provides the root directory for the container, `-a` for preventing processes with PID 1 from not reaping zombie children, `-U` for preventing processes in container from using the same UID range as those used outside the container.
 
 ### 2.1 Check Architecture
 
