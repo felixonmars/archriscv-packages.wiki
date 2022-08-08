@@ -57,13 +57,13 @@ $ wget -c https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
 
   ```
   $ mkdir archriscv
-  $ sudo bsdtar -xvf archriscv-20210601.tar.zst -C archriscv
+  $ sudo bsdtar -xvf archriscv-20220727.tar.zst -C archriscv
   ```
 
 - 非 arch linux 用户
   ```
   $ mkdir archriscv
-  $ sudo tar -I zstd -xvf archriscv-20210601.tar.zst -C archriscv
+  $ sudo tar -I zstd -xvf archriscv-20220727.tar.zst -C archriscv
   ```
 
 ### 四、启动虚拟机
