@@ -34,7 +34,8 @@
 
 * [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
 * [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
-- [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
+* [手动将 Ubuntu 板子转换为 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E6%89%8B%E5%8A%A8%E6%A8%A1%E6%8B%9F-vps2arch-%E5%B0%86-riscv64-Ubuntu-%E6%9D%BF%E5%AD%90%E8%BD%AC%E6%8D%A2%E4%B8%BA-Arch-Linux)
+* [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
 
 </details>
 </li>
