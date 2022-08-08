@@ -48,7 +48,7 @@ Arch Linux 用户不用安装`systemd-container`
 下载安装 arch risc-v 根文件系统
 
 ```
-$ wget -c https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
+$ wget -c https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
 ```
 
 将下载的根文件系统解压缩
