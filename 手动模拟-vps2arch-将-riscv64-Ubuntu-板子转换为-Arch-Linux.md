@@ -7,11 +7,11 @@
    cd /
    ```
 
-2. 下载 rootfs tarball（确保安装了 `wget`）：
+2. 下载 rootfs tarball（确保安装了 `curl`）：
 
    ```sh
    mkdir new && cd new
-   wget curl -O https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
+   curl -O https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
    tar -xf archriscv-20220727.tar.zst
    cd ..
    ```
