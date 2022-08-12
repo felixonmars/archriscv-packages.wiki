@@ -57,7 +57,7 @@ $ sha512sum archriscv-20210601.tar.zst
 
 UPDATE: A newer version `archriscv-20220727.tar.zst` is available.
 
-If you have poor connectivity to reach archriscv.felixc.at, you can also download the rootfs from mirror sites. They are listed at <https://archriscv.felixc.at/>.
+If you have poor connectivity upon reaching archriscv.felixc.at, you can also download the rootfs from mirror sites. They are listed at <https://archriscv.felixc.at/>.
 
 `root` user's password is `sifive`, but probably you don't need it if you are creating a container with this rootfs to `chroot` into it later.
 
