@@ -5,14 +5,14 @@
 
 1. 首先，以 root 身份回到根目录：
 
-   ```sh
+   ```shell
    sudo su
    cd /
    ```
 
 2. 下载 rootfs tarball（确保安装了 `wget`）：
 
-   ```sh
+   ```shell
    mkdir new && cd new
    wget curl -O https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
    tar -xf archriscv-20220727.tar.zst
@@ -21,13 +21,13 @@
 
 3. 在根目录创建 `old` 文件夹：
 
-   ```sh
+   ```shell
    mkdir old
    ```
 
 4. 看一下 `fstab`：
 
-   ```sh
+   ```shell
    cat /etc/fstab
    ```
 
@@ -89,7 +89,7 @@
 
    1. 记录几个关键路径（不用真的记，反正这里有）：
 
-      ```sh
+      ```shell
       /new/lib/    # 后面步骤中会设置为 LD_LIBRARY_PATH
       /new/lib/ld-linux-riscv64-lp64d.so.1
       ```
@@ -98,14 +98,14 @@
 
    2. 移动文件夹
 
-      ```sh
+      ```shell
       mv etc home media mnt opt root srv var old/  # 这里保留 /boot
       mv new/etc new/home new/mnt new/opt new/root new/srv new/var ./
       ```
 
    3. 继续移动文件夹
 
-      ```sh
+      ```shell
       LD_LIBRARY_PATH=/new/lib/ /new/lib/ld-linux-riscv64-lp64d.so.1 /new/bin/mv bin sbin usr lib old/
       LD_LIBRARY_PATH=/new/lib/ /new/lib/ld-linux-riscv64-lp64d.so.1 /new/bin/mv new/bin new/sbin new/usr new/lib ./
       
@@ -126,9 +126,9 @@
 
    5. 修改 `fstab`
 
-      ```sh
+      ```shell
       echo "LABEL=cloudimg-rootfs  /      ext4     discard,errors=remount-ro       0 1" >> /etc/fstab
-      echo "LABEL=timesyncd-clock  /var/lib/systemd/timesync/clock     tmpfs  size=1K,rw,nodev,nosuid,noexec,noatime 0 1" >> /etc/fstab
+      echo "LABEL=timesyncd-clock  /var/lib/systemd/timesync/     tmpfs  size=8K,rw,nodev,nosuid,noexec,noatime 0 1" >> /etc/fstab
       ```
 
       注意这里可能需要根据之前看的 `fstab` 内容来酌情修改第一行，例如原本是 `vfat` 的盘你肯定不会希望它被设置成按照 `ext4` 格式读取。
@@ -139,7 +139,7 @@
 
 8. 重启后已经是 Arch Linux 了。开始配网络和 `fstab`：
 
-   ```sh
+   ```shell
    echo test > test.txt  # 测试 / 是否被 mount 为 rw
    # mount -o remount,rw /  # 如果上一行报错，则执行这一行，然后停下并联系你的 mentor
    rm test.txt
@@ -173,7 +173,7 @@
 
 9. 更新 pacman 软件源，随后再次重启。
 
-   ```sh
+   ```shell
    pacman -Syu --noconfirm
    # reboot -f，对于 Unmatched 板子可能还需要按 reset 按钮
    ```
