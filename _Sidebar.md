@@ -9,7 +9,7 @@
   - [我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
   - [需要熟知的概念](https://github.com/felixonmars/archriscv-packages/wiki/%E9%9C%80%E8%A6%81%E7%86%9F%E7%9F%A5%E7%9A%84%E6%A6%82%E5%BF%B5)
 * **其他参考资料**
-  - 工具类
+  - **工具类**
     - Arch Build 相关资料
       * [Arch Build 使用参考](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
       * [Arch Build 脚本解读](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB)
