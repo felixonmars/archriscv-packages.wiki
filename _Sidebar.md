@@ -9,38 +9,19 @@
   - [我们的工作习惯](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
   - [需要熟知的概念](https://github.com/felixonmars/archriscv-packages/wiki/%E9%9C%80%E8%A6%81%E7%86%9F%E7%9F%A5%E7%9A%84%E6%A6%82%E5%BF%B5)
 * **其他参考资料**
-<ul><ul>
-
-<li>
-<details>
-    <summary markdown="span">工具类</summary>
-
-  - [Arch Build 相关资料]()
-    * [Arch Build 使用参考](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-    * [Arch Build 脚本解读](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB)
-    * [Arch Build 配置介绍](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E7%9A%84-profile-alias-%E4%BB%8B%E7%BB%8D-%E9%85%8D%E7%BD%AE-%E5%BF%85%E8%A6%81%E7%9A%84%E4%BB%A3%E7%A0%81%E4%BF%AE%E6%94%B9)
-  - [arch-nspawn](https://github.com/felixonmars/archriscv-packages/wiki/arch-nspawn-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-  - [asp](https://github.com/felixonmars/archriscv-packages/wiki/asp-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-  - [devtools](https://github.com/felixonmars/archriscv-packages/wiki/Devtools-%E6%96%87%E6%A1%A3%E8%A1%A5%E5%85%85)
-  - [makechrootpkg](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-  - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-
-</details>
-</li>
-
-<li>
-<details>
-    <summary markdown="span">指南类</summary>
-
-* [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
-* [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
-* [RV64 板子更换 rootfs 指南](https://github.com/felixonmars/archriscv-packages/wiki/RV64-%E6%9D%BF%E5%AD%90%E6%9B%B4%E6%8D%A2-rootfs-%E6%8C%87%E5%8D%97)
-* [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
-
-</details>
-</li>
-
-</ul></ul>
-    
-
-* [问题合集](https://riscv-notes.sh1mar.in/docs/record/collection)
+  - 工具类
+    - Arch Build 相关资料
+      * [Arch Build 使用参考](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+      * [Arch Build 脚本解读](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB)
+      * [Arch Build 配置介绍](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E7%9A%84-profile-alias-%E4%BB%8B%E7%BB%8D-%E9%85%8D%E7%BD%AE-%E5%BF%85%E8%A6%81%E7%9A%84%E4%BB%A3%E7%A0%81%E4%BF%AE%E6%94%B9)
+    - [arch-nspawn](https://github.com/felixonmars/archriscv-packages/wiki/arch-nspawn-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+    - [asp](https://github.com/felixonmars/archriscv-packages/wiki/asp-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+    - [devtools](https://github.com/felixonmars/archriscv-packages/wiki/Devtools-%E6%96%87%E6%A1%A3%E8%A1%A5%E5%85%85)
+    - [makechrootpkg](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+    - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+  * **指南类**
+    * [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
+    * [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
+    * [RV64 板子更换 rootfs 指南](https://github.com/felixonmars/archriscv-packages/wiki/RV64-%E6%9D%BF%E5%AD%90%E6%9B%B4%E6%8D%A2-rootfs-%E6%8C%87%E5%8D%97)
+    * [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
+  * [问题合集](https://riscv-notes.sh1mar.in/docs/record/collection)
