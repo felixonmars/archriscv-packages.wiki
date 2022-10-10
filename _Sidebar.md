@@ -18,7 +18,7 @@
     - [asp](https://github.com/felixonmars/archriscv-packages/wiki/asp-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
     - [devtools](https://github.com/felixonmars/archriscv-packages/wiki/Devtools-%E6%96%87%E6%A1%A3%E8%A1%A5%E5%85%85)
     - [makechrootpkg](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-    - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/makechrootpkg-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+    - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/QEMU-User-Mode-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%BF%BB%E8%AF%91%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90%E5%8F%8A%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
     - [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
   * **指南类**
     * [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
