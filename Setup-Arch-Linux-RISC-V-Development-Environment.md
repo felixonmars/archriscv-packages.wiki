@@ -50,12 +50,8 @@ where `zstd` is for decompressing the Arch Linux RISC-V rootfs compressed tarbal
 ### 1.2 Download rootfs
 
 ```console
-$ curl -O https://archriscv.felixc.at/images/archriscv-20210601.tar.zst
-$ sha512sum archriscv-20210601.tar.zst
-6f012a169fe6f1ea15aeb3283091466e7992f78d823951ee2170940fa030e7fa2394aee11bf67c29943d21579ab42d2262a3d5ca973b5de8be779f338ba1dd44  archriscv-20210601.tar.zst
+$ curl -O https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
 ```
-
-UPDATE: A newer version `archriscv-20220727.tar.zst` is available.
 
 If you have poor connectivity upon reaching archriscv.felixc.at, you can also download the rootfs from mirror sites. They are listed at <https://archriscv.felixc.at/>.
 
@@ -67,14 +63,14 @@ If you have poor connectivity upon reaching archriscv.felixc.at, you can also do
 
 ```
 $ mkdir archriscv
-$ bsdtar -xf archriscv-20210601.tar.zst -C archriscv
+$ bsdtar -xf archriscv-20220727.tar.zst -C archriscv
 ```
 
 **Debian and Ubuntu**
 
 ```
 $ mkdir archriscv
-$ tar -I zstd -xf archriscv-20210601.tar.zst -C archriscv
+$ tar -I zstd -xf archriscv-20220727.tar.zst -C archriscv
 ```
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
