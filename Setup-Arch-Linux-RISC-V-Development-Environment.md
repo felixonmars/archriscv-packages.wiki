@@ -63,14 +63,14 @@ If you have poor connectivity upon reaching archriscv.felixc.at, you can also do
 
 ```
 $ mkdir archriscv
-$ bsdtar -xf archriscv-20220727.tar.zst -C archriscv
+$ sudo bsdtar -xf archriscv-20220727.tar.zst -C archriscv
 ```
 
 **Debian and Ubuntu**
 
 ```
 $ mkdir archriscv
-$ tar -I zstd -xf archriscv-20220727.tar.zst -C archriscv
+$ sudo tar -I zstd -xf archriscv-20220727.tar.zst -C archriscv
 ```
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
