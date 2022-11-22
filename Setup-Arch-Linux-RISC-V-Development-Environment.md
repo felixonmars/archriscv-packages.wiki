@@ -34,7 +34,7 @@ $ sudo pacman -Sy && sudo pacman -S archlinuxcn-keyring
 **Install Packages**
 
 ```console
-$ sudo pacman -S qemu-user-static binfmt-qemu-static
+$ sudo pacman -S qemu-user-static qemu-user-static-binfmt
 ```
 
 where `binfmt-qemu-static` is for registering QEMU interpreter to execute RISC-V ELF files. Other necessary packages like `zstd` and `systemd-nspawn` are listed in the dependency tree of `base` meta package, so they will also be installed by the provided command, hence there's no need to install them explicitly.
