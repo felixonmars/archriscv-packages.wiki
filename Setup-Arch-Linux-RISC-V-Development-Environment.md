@@ -209,7 +209,7 @@ Server = https://archriscv.felixc.at/repo/$repo
 Server = https://archriscv.felixc.at/repo/$repo
 ```
 
-Then, add the packager's public key to your keyring:
+Finally, add the packager's public key to your keyring:
 
 ```shell
 $ pacman-key --recv-keys "B5971F2C5C10A9A08C60030F786C63F330D7CB92"  # Always grab the latest key ID from https://archlinux.org/people/developers/#felixonmars
