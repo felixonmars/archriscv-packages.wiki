@@ -1,5 +1,8 @@
 **Welcome to the archriscv-packages wiki! / 欢迎来到 archriscv-packages 百科！**
 
+* [Setup Arch Linux RISC-V (qemu-user)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
+* [Setup Arch Linux RISC-V (qemu-system)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-using-qemu-system)
+
 ## 贡献指南 / Contributing
 
 如果你是第一次贡献这个项目，可以从这里开始：[完全新人指南](https://github.com/felixonmars/archriscv-packages/wiki/%E5%AE%8C%E5%85%A8%E6%96%B0%E4%BA%BA%E6%8C%87%E5%8D%97)
