@@ -21,7 +21,8 @@
     - [qemu-user](https://github.com/felixonmars/archriscv-packages/wiki/QEMU-User-Mode-%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%BF%BB%E8%AF%91%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86%E5%88%86%E6%9E%90%E5%8F%8A%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)
     - [开发类半自动化脚本](https://github.com/felixonmars/archriscv-packages/wiki/%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E7%94%A8%E5%8D%8A%E8%87%AA%E5%8A%A8%E5%8C%96%E8%84%9A%E6%9C%AC)
   * **指南类**
-    * [Arch RISC-V 环境搭建 (English)](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
+    * [Setup Arch Linux RISC-V (qemu-user) en-US](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment)
+    * [Setup Arch Linux RISC-V (qemu-system) en-US](https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-using-qemu-system)
     * [Contributing Guide (English)](https://github.com/felixonmars/archriscv-packages/wiki/Contributing-Guide)
     * [哪咤 D1 运行 Arch Linux](https://github.com/felixonmars/archriscv-packages/wiki/%E5%93%AA%E5%90%92-D1-%E9%80%9A%E8%BF%87-TF-%E5%8D%A1%E8%BF%90%E8%A1%8C-Arch-Linux-RISC-V-rootfs)
     * [RV64 板子更换 rootfs 指南](https://github.com/felixonmars/archriscv-packages/wiki/RV64-%E6%9D%BF%E5%AD%90%E6%9B%B4%E6%8D%A2-rootfs-%E6%8C%87%E5%8D%97)
