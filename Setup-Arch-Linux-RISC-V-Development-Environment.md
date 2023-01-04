@@ -4,7 +4,7 @@ Currently, the documentation contains instructions for Arch Linux, Debian and Ub
 
 **If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this page. The following instruction is for x86_64, etc. users.**
 
-## 0 CAUTION
+## 0. CAUTION
 
 We (distro packagers) decided to [modify GCC spec](https://github.com/felixonmars/archriscv-packages/blob/ae724a145a117c64c12ccbf1ed59e123e0e94a88/gcc/riscv64.patch#L92) to get rid of just way too many atomic symbol missing error. AFAIK debian does the same thing in the same way.
 
@@ -12,7 +12,7 @@ So, you may notice that some program compiles without `-latomic` flag, but that'
 
 In short: For GCC you should add `-latomic` if you use `std::atomic<T>` where `sizeof(T)` is lower than 4. Also apply to those `__atomic_compare_exchange_2()` stuff. Clang is not affected.
 
-## 1 Prepare the Container
+## 1. Prepare the Container
 
 ### 1.1 Install Packages
 
@@ -83,7 +83,7 @@ $ sudo tar -I zstd -xf archriscv-20220727.tar.zst -C archriscv
 
 `tar` may spit out some warnings, which turn out to be harmless and we can safely ignore them.
 
-## 2 Start and Setup a Container
+## 2. Start and Setup a Container
 
 ```console
 $ sudo systemd-nspawn -D ./archriscv -a -U
@@ -142,7 +142,7 @@ $ pwd
 $ echo 'export EDITOR=vim' >> ~/.bashrc && source ~/.bashrc
 ```
 
-## 3 Compile and Run a Program
+## 3. Compile and Run a Program
 
 > This guide is about compile & run a program manually. If you want to start your development from a git repo or so, jump to 3.2 Compile for instructions on how to install `git` and other packages needed by your toolchain. If you are trying to create or modify an Arch Linux package (i.e. dealing with a `PKGBUILD`), you may refer to [related ArchWiki pages](https://wiki.archlinux.org/title/Creating_packages).
 
