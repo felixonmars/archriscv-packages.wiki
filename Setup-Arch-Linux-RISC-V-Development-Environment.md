@@ -2,7 +2,15 @@ This documentation aims to help you set up an Arch Linux RISC-V (`riscv64gc`) de
 
 Currently, the documentation contains instructions for Arch Linux, Debian and Ubuntu.
 
-**Caution: If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this page. The following instruction is for x86_64, etc. users.**
+**If you are using a native RISC-V board, you should skip these steps, and scroll down to the bottom of this page. The following instruction is for x86_64, etc. users.**
+
+## 0 CAUTION
+
+We (distro packagers) decided to [modify GCC spec](https://github.com/felixonmars/archriscv-packages/blob/ae724a145a117c64c12ccbf1ed59e123e0e94a88/gcc/riscv64.patch#L92) to get rid of just way too many atomic symbol missing error. AFAIK debian does the same thing in the same way.
+
+So, you may notice that some program compiles without `-latomic` flag, but that's not the case if you switch to some other distros. I wrote [[another blog post](https://blog.jiejiss.com/A-RISC-V-gcc-pitfall-revealed-by-a-glibc-update/)](https://blog.jiejiss.com/A-RISC-V-gcc-pitfall-revealed-by-a-glibc-update/) explaining this in detail.
+
+In short: For GCC you should add `-latomic` if you use `std::atomic<T>` where `sizeof(T)` is lower than 4. Also apply to those `__atomic_compare_exchange_2()` stuff. Clang is not affected.
 
 ## 1 Prepare the Container
 
