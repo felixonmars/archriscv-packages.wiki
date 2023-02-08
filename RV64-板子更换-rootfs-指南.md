@@ -86,10 +86,10 @@
 
 7. 开始更换 rootfs：
 
-   1. 记录几个关键路径（不用真的记，反正这里有）：
+   1. 几个关键路径：
 
       ```shell
-      /new/lib/    # 后面步骤中会设置为 LD_LIBRARY_PATH
+      /new/lib/    # will be set as the value of LD_LIBRARY_PATH
       /new/lib/ld-linux-riscv64-lp64d.so.1
       ```
 
