@@ -14,7 +14,7 @@
 
    ```shell
    mkdir new && cd new
-   wget curl -O https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
+   wget https://archriscv.felixc.at/images/archriscv-20220727.tar.zst
    tar -xf archriscv-20220727.tar.zst
    cd ..
    ```
