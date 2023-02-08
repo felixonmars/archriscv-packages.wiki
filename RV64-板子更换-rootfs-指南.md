@@ -16,6 +16,8 @@
    cd ..
    ```
 
+   > You can also generate your own rootfs tarball using https://github.com/CoelacanthusHex/archriscv-scriptlet/blob/master/mkrootfs
+
 3. 在根目录创建 old 文件夹：
 
    ```shell
