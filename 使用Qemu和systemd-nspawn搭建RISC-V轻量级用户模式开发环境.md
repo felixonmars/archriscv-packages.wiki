@@ -1,4 +1,4 @@
-# **使用 QEMU 和 systemd nspawn 搭建 RISC-V 轻量级用户模式开发环境**
+> 除了本文，你还可以参考：https://github.com/felixonmars/archriscv-packages/wiki/Setup-Arch-Linux-RISC-V-Development-Environment
 
 ---
 
