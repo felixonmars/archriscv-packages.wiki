@@ -10,7 +10,7 @@
    cd /
    ```
 
-2. 下载 rootfs tarball（确保安装了 `wget`）：
+2. 下载 rootfs tarball（确保安装了 wget）：
 
    ```shell
    mkdir new && cd new
