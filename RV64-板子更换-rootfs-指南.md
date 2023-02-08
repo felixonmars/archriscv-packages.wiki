@@ -149,6 +149,7 @@
    ip route add default via 之前记录下的router地址 dev eth0
    
    # 114.114.114.114 是国内常用的 dns 递归服务器
+   # For foreign devs: 1.1.1.1 can be used instead
    echo 'nameserver 114.114.114.114' > /etc/resolv.conf
    
    systemctl start systemd-timesyncd
@@ -170,6 +171,8 @@
    static routers=之前记录下的router地址
    static domain_name_servers=114.114.114.114
    ```
+
+   > Again, for foreign devs, consider using 1.1.1.1 instead of 114.114.114.114
 
 9. 更新内核和 rootfs 自带的其它软件包，随后再次重启。
 
