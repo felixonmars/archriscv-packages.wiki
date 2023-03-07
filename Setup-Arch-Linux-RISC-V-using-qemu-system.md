@@ -12,7 +12,7 @@ This approach requires you to be on an non-RISC-V **Arch Linux** (x86_64 or aarc
 
 ```sh
 # pacman -Syu then reboot is recommended before this
-sudo pacman -S arch-install-scripts git qemu-img qemu-system-riscv riscv64-linux-gnu-gcc
+sudo pacman -S arch-install-scripts git qemu-img qemu-system-riscv riscv64-linux-gnu-gcc devtools-riscv64
 git clone https://github.com/CoelacanthusHex/archriscv-scriptlet.git
 cd archriscv-scriptlet
 ./mkrootfs
