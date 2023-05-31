@@ -36,7 +36,7 @@ apt-get 命令会自动帮你将依赖的软件包装好
 安装`binfmt-qemu-static`,`qemu-user-static`
 
 ```
-$ sudo pacman -S qemu-user-static binfmt-qemu-static
+$ sudo pacman -S qemu-user-static qemu-user-static-binfmt
 ```
 
 Arch Linux 用户不用安装`systemd-container`
