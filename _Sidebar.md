@@ -18,9 +18,9 @@
   - [需要熟知的概念](https://github.com/felixonmars/archriscv-packages/wiki/%E9%9C%80%E8%A6%81%E7%86%9F%E7%9F%A5%E7%9A%84%E6%A6%82%E5%BF%B5)
 * **其他参考资料**
   - ArchBuild 相关资料
-    * [ArchBuild 使用参考](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
-    * [ArchBuild 脚本解读](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB)
-    * [ArchBuild 配置介绍](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E7%9A%84-profile-alias-%E4%BB%8B%E7%BB%8D-%E9%85%8D%E7%BD%AE-%E5%BF%85%E8%A6%81%E7%9A%84%E4%BB%A3%E7%A0%81%E4%BF%AE%E6%94%B9)
+    * [使用参考](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
+    * [脚本解读](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E8%84%9A%E6%9C%AC%E8%A7%A3%E8%AF%BB)
+    * [配置介绍](https://github.com/felixonmars/archriscv-packages/wiki/archbuild-%E7%9A%84-profile-alias-%E4%BB%8B%E7%BB%8D-%E9%85%8D%E7%BD%AE-%E5%BF%85%E8%A6%81%E7%9A%84%E4%BB%A3%E7%A0%81%E4%BF%AE%E6%94%B9)
   - Arch 工具
     * [arch-nspawn](https://github.com/felixonmars/archriscv-packages/wiki/arch-nspawn-%E4%BD%BF%E7%94%A8%E5%8F%82%E8%80%83)
     * [devtools](https://github.com/felixonmars/archriscv-packages/wiki/Devtools-%E6%96%87%E6%A1%A3%E8%A1%A5%E5%85%85)
