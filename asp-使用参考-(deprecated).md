@@ -1,3 +1,5 @@
+**DEPRECATED: use `pkgctl repo` instead**
+
 安装
 ```
 pacman -S asp
