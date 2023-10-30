@@ -58,4 +58,4 @@ https://archriscv.felixc.at/.status/status.htm
 | 2.6.1-1 -> 2.6.1-2 | 正常版本迭代 / Update |
 | FTBFS | 无法从源代码直接构建 / Fails To Build From Source |
 | Dependency '*' not satisfied. | 依赖不满足 |
-| Leaf package, port it! | 无关联依赖包，可直接移植 |
+| Leaf package, port it! | 无关联依赖包，还未尝试 build；我们一般不主动迁移，而是等待实际 build 结果 |
