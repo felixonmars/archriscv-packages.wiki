@@ -9,9 +9,9 @@
 
 接下来：
 
-  - [申请使用性能更好的编译机](https://github.com/felixonmars/archriscv-packages/wiki/%E5%9F%BA%E5%BB%BA%E7%94%B3%E8%AF%B7)
   - 了解我们的[协作工具](https://github.com/felixonmars/archriscv-packages/wiki/%E5%8D%8F%E4%BD%9C%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97)
   - 了解一些[常见的错误和我们的维护方式](https://github.com/felixonmars/archriscv-packages/wiki/%E6%88%91%E4%BB%AC%E7%9A%84%E5%B7%A5%E4%BD%9C%E4%B9%A0%E6%83%AF)
+  - [申请使用性能更好的编译机](https://github.com/felixonmars/archriscv-packages/wiki/%E5%9F%BA%E5%BB%BA%E7%94%B3%E8%AF%B7)
 
 ## 项目负责人 / Maintainers
 - Felix Yan / [@felixonmars](https://github.com/felixonmars): 项目主要负责人，以肥猫代称
