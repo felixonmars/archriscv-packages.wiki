@@ -2,7 +2,7 @@
 
 This repository contains patches on top of Arch Linux package sources. Let's take elfutils as an example.
 
-- `svn checkout svn://svn.archlinux.org/packages/elfutils` Get the official ArchLinux PKGBUILD.
+- `git clone https://gitlab.archlinux.org/archlinux/packaging/packages/elfutils.git` Get the official ArchLinux PKGBUILD.
 - `cd elfutils/repos/core-x86_64/` Our patch is built upon stable PKGBUILDs not ones in trunk.
 - `wget https://raw.githubusercontent.com/felixonmars/archriscv-packages/master/elfutils/riscv64.patch` Get all things under `elfutils` folder. Since patches will  change at any time, we just show one patch here.
 - Use `vim` or other editors you like to add riscv64 to `arch`. Or `setconf PKGBUILD arch "('x86_64' 'riscv64')"`. Our build system will do this automatically. However, you need to do this manually if you would like to build a package locally.
