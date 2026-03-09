@@ -31,4 +31,4 @@ Since we are a open project, contributions are welcome. First, check out the [st
 
 If the status is "Leaf package, port it!" and you need the package, open an issue to request a package.
 
-You can also check https://archrv-status.xctan.workers.dev to see if any of our volunteers is already working on the package.
+You can also check https://archrv-status.xctan.workers.dev to see if our volunteers are already working on the package.
