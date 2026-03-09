@@ -30,3 +30,5 @@ Since we are a open project, contributions are welcome. First, check out the [st
 - `rmvpatch: pkgname` This means that this package can be built without any patch now.
 
 If the status is "Leaf package, port it!" and you need the package, open an issue to request a package.
+
+You can also check https://archrv-status.xctan.workers.dev to see if any of our volunteers is already working on the package.
